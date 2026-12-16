@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[2:43 p. m., 16/12/2026] A: <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -21,6 +21,31 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { scroll-behavior: smooth; }
     body { background-color: var(--bg-page); color: var(--text-main); padding-bottom: 155px; }
+
+    .t…
+[3:25 p. m., 16/12/2026] A: <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESSENZA | Luxury Perfume</title>
+  <style>
+    :root {
+      --bg-page: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-dark: #050505;
+      --text-main: #111111;
+      --text-muted: #52525B;
+      --gold: #C5A059;
+      --gold-light: #E6C78A;
+      --border-light: #E4E4E7;
+      --whatsapp: #16A34A;
+      --whatsapp-hover: #15803D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg-page); color: var(--text-main); padding-bottom: 165px; }
 
     .top-bar { background-color: #18181B; color: var(--gold-light); text-align: center; font-size: 0.75rem; letter-spacing: 1px; padding: 8px 12px; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid #27272A; }
 
@@ -60,7 +85,8 @@
     .perfume-info .detalle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
     .perfume-info .precio { font-size: 1.08rem; font-weight: 800; color: #111111; }
 
-    .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 14px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; }
+    .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 14px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.15s; }
+    .btn-agregar:hover { background-color: #27272A; }
     .btn-agregar:active { background-color: var(--gold); border-color: var(--gold); color: #050505; }
 
     footer { text-align: center; padding: 32px 16px 12px; color: var(--text-muted); font-size: 0.82rem; }
@@ -74,7 +100,8 @@
     .carrito-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .total-texto { font-size: 1rem; font-weight: 700; }
     .total-texto span { color: var(--gold-light); }
-    .btn-whatsapp { background-color: var(--whatsapp); color: #FFFFFF; border: none; padding: 12px 18px; border-radius: 4px; font-weight: 700; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; }
+    .btn-whatsapp { background-color: var(--whatsapp); color: #FFFFFF; border: none; padding: 12px 18px; border-radius: 4px; font-weight: 700; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
+    .btn-whatsapp:hover:not(:disabled) { background-color: var(--whatsapp-hover); }
     .btn-whatsapp:disabled { background-color: #27272A; color: #71717A; cursor: not-allowed; }
   </style>
 </head>
@@ -88,7 +115,7 @@
       <p class="hero-desc">Alta perfumería 100% original con <strong>los precios más bajos de todo México</strong>. Selecciona tus fragancias y envía tu pedido directo por WhatsApp.</p>
       <div class="hero-acciones">
         <a href="#catalogo" class="btn-primario">Explorar Catálogo</a>
-        <a href="https://instagram.com" target="_blank" class="btn-secundario">Instagram @_essenza_mty</a>
+        <a href="https://instagram.com/_essenza_mty" target="_blank" class="btn-secundario">Instagram @_essenza_mty</a>
       </div>
       <div class="pilares">
         <div class="pilar">
@@ -127,7 +154,7 @@
   </main>
 
   <footer>
-    Síguenos en Instagram: <a href="https://instagram.com" target="_blank">@_essenza_mty</a>
+    Síguenos en Instagram: <a href="https://instagram.com/_essenza_mty" target="_blank">@_essenza_mty</a>
   </footer>
 
   <div class="carrito-bar">
@@ -143,6 +170,7 @@
   <script>
     const TELEFONO_WHATSAPP = "528125089993";
 
+    // 👇 AQUÍ AGREGAS MÁS PERFUMES (copia y pega una línea y cambia los datos)
     const perfumes = [
       { id: 1, nombre: "Versace Eros EDT", detalle: "100 ml • Fresco / Vainilla", precio: 1650, imagen: "eros.jpg" },
       { id: 2, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda", precio: 1850, imagen: "lemale.jpg" },
@@ -162,6 +190,16 @@
     function mostrarPerfumes(lista) {
       const contenedor = document.getElementById("lista-perfumes");
       contenedor.innerHTML = "";
+
+      if (lista.length === 0) {
+        const vacio = crearElemento("p", "", "No se encontraron fragancias con ese nombre.");
+        vacio.style.textAlign = "center";
+        vacio.style.color = "#71717A";
+        vacio.style.padding = "20px";
+        contenedor.appendChild(vacio);
+        return;
+      }
+
       lista.forEach(function(p) {
         const card = crearElemento("div", "perfume-card");
 
@@ -169,3 +207,111 @@
         img.src = p.imagen;
         img.alt = p.nombre;
         img.onerror = function() { this.style.display = "none"; };
+
+        const info = crearElemento("div", "perfume-info");
+        const titulo = crearElemento("h3", "", p.nombre);
+        const detalle = crearElemento("div", "detalle", p.detalle);
+        const precio = crearElemento("div", "precio", "$" + p.precio.toLocaleString("es-MX") + " MXN");
+
+        info.appendChild(titulo);
+        info.appendChild(detalle);
+        info.appendChild(precio);
+
+        const btn = crearElemento("button", "btn-agregar", "+ Agregar");
+        btn.onclick = function() { agregarAlCarrito(p.id); };
+
+        card.appendChild(img);
+        card.appendChild(info);
+        card.appendChild(btn);
+        contenedor.appendChild(card);
+      });
+    }
+
+    function filtrarPerfumes() {
+      const texto = document.getElementById("buscador").value.toLowerCase().trim();
+      const filtrados = perfumes.filter(function(p) {
+        return p.nombre.toLowerCase().includes(texto) || p.detalle.toLowerCase().includes(texto);
+      });
+      mostrarPerfumes(filtrados);
+    }
+
+    function agregarAlCarrito(id) {
+      const perfume = perfumes.find(function(p) { return p.id === id; });
+      if (!perfume) return;
+
+      const existente = carrito.find(function(item) { return item.id === id; });
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({
+          id: perfume.id,
+          nombre: perfume.nombre,
+          precio: perfume.precio,
+          cantidad: 1
+        });
+      }
+      actualizarCarrito();
+    }
+
+    function quitarDelCarrito(id) {
+      const index = carrito.findIndex(function(item) { return item.id === id; });
+      if (index !== -1) {
+        if (carrito[index].cantidad > 1) {
+          carrito[index].cantidad -= 1;
+        } else {
+          carrito.splice(index, 1);
+        }
+      }
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const contenedorItems = document.getElementById("carrito-items");
+      const totalEl = document.getElementById("total");
+      const btnWhatsapp = document.getElementById("btn-whatsapp");
+
+      contenedorItems.innerHTML = "";
+      let total = 0;
+
+      carrito.forEach(function(item) {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+
+        const fila = crearElemento("div", "item-fila");
+        const texto = crearElemento("span", "", item.cantidad + "x " + item.nombre + " ($" + subtotal.toLocaleString("es-MX") + ")");
+        const btnQuitar = crearElemento("button", "btn-quitar", "Quitar");
+        btnQuitar.onclick = function() { quitarDelCarrito(item.id); };
+
+        fila.appendChild(texto);
+        fila.appendChild(btnQuitar);
+        contenedorItems.appendChild(fila);
+      });
+
+      totalEl.textContent = total.toLocaleString("es-MX");
+      btnWhatsapp.disabled = carrito.length === 0;
+    }
+
+    function enviarWhatsApp() {
+      if (carrito.length === 0) return;
+
+      let mensaje = "Hola ESSENZA, me gustaría hacer el siguiente pedido:\n\n";
+      let total = 0;
+
+      carrito.forEach(function(item) {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        mensaje += "• " + item.cantidad + "x " + item.nombre + " - $" + subtotal.toLocaleString("es-MX") + " MXN\n";
+      });
+
+      mensaje += "\n*Total estimado: $" + total.toLocaleString("es-MX") + " MXN*\n";
+      mensaje += "¿Me confirmas disponibilidad y método de entrega?";
+
+      const url = "https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+      window.open(url, "_blank");
+    }
+
+    // Cargar catálogo al abrir la página
+    mostrarPerfumes(perfumes);
+  </script>
+</body>
+</html>
