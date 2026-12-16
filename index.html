@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essenza | Perfumería y Catálogo</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #141417;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 145px;
+    }
+
+    /* Pantalla de inicio / Hero */
+    .hero {
+      background: radial-gradient(circle at top, #272011 0%, #09090b 75%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
+
+    .hero-contenido {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .badge-top {
+      display: inline-block;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background-color: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero .subtitulo {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      padding: 0 10px;
+    }
+
+    .beneficios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .beneficio-item {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.78rem;
+      color: #e4e4e7;
+    }
+
+    .beneficio-item span {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .btn-explorar {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #b59224);
+      color: #09090b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-explorar:active {
+      transform: scale(0.96);
+    }
+
+    /* Contenedor principal del catálogo */
+    .contenedor {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .seccion-titulo {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .buscador {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      outline: none;
+    }
+
+    .buscador:focus {
+      border-color: var(--gold);
+    }
+
+    .lista-perfumes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perfume-card {
+      background-color: var(--card);
+      padding: 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .perfume-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      background-color: #09090b;
+      flex-shrink: 0;
+    }
+
+    .perfume-info {
+      flex-grow: 1;
+    }
+
+    .perfume-info h2 {
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .perfume-info .detalle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .perfume-info .precio {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .btn-agregar {
+      background-color: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .btn-agregar:hover,
+    .btn-agregar:active {
+      background-color: var(--gold);
+      color: #09090b;
+    }
+
+    /* Barra flotante del carrito */
+    .carrito-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #141417;
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.65);
+      z-index: 100;
+    }
+
+    .carrito-contenido {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .carrito-items {
+      max-height: 110px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .item-fila {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-quitar {
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .carrito-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-texto {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .total-texto span {
+      color: var(--gold);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .btn-whatsapp:disabled {
+      background-color: #3f3f46;
+      color: #a1a1aa;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INICIO -->
+  <section class="hero">
+    <div class="hero-contenido">
+      <div class="badge-top">🇲🇽 Envíos seguros a todo México</div>
+      <h1>ESSENZA</h1>
+      <p class="subtitulo">
+        Tus fragancias favoritas al <strong>mejor precio de todo México</strong>. Arma tu lista y haz tu pedido directo por WhatsApp.
+      </p>
+
+      <div class="beneficios">
+        <div class="beneficio-item">
+          <span>🏷️</span>
+          Precios más bajos
+        </div>
+        <div class="beneficio-item">
+          <span>📦</span>
+          Envío nacional
+        </div>
+        <div class="beneficio-item">
+          <span>✨</span>
+          100% Originales
+        </div>
+      </div>
+
+      <a href="#catalogo" class="btn-explorar">Ver Catálogo</a>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <main id="catalogo" class="contenedor">
+    <div class="seccion-titulo">
+      <span>Catálogo Disponible</span>
+    </div>
+
+    <input
+      type="text"
+      id="buscador"
+      class="buscador"
+      placeholder="Buscar perfume (ej. Eros, JPG, Invictus)..."
+      oninput="filtrarPerfumes()"
+    />
+
+    <div id="lista-perfumes" class="lista-perfumes"></div>
+  </main>
+
+  <!-- CARRITO FLOTANTE -->
+  <div class="carrito-bar">
+    <div class="carrito-contenido">
+      <div id="carrito-items" class="carrito-items"></div>
+      <div class="carrito-footer">
+        <div class="total-texto">Total: $<span id="total">0</span> MXN</div>
+        <button id="btn-whatsapp" class="btn-whatsapp" onclick="enviarWhatsApp()" disabled>
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. PON AQUÍ TU NÚMERO DE WHATSAPP (52 + 10 dígitos)
+    const TELEFONO_WHATSAPP = "528112345678";
+
+    // 2. EDITA AQUÍ TUS PERFUMES, PRECIOS E IMÁGENES
+    const perfumes = [
+      { id: 1, nombre: "Versace Eros EDT", detalle: "100 ml - Fresco / Vainilla", precio: 1650, imagen: "eros.jpg" },
+      { id: 2, nombre: "JPG Le Male EDT", detalle: "125 ml - Dulce / Lavanda", precio: 1850, imagen: "lemale.jpg" },
+      { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml - Coco / Amaderado", precio: 2350, imagen: "lebeau.jpg" },
+      { id: 4, nombre: "Invictus EDT", detalle: "100 ml - Fresco / Acuático", precio: 1700, imagen: "invictus.jpg" },
+      { id: 5, nombre: "Stronger With You Intensely", detalle: "100 ml - Dulce / Especiado", precio: 2100, imagen: "swy.jpg" },
+      { id: 6, nombre: "Rasasi Hawas Ice", detalle: "100 ml - Fresco / Frutal", precio: 1150, imagen: "hawas.jpg" }
+    ];
+
+    let carrito = [];
+
+    function mostrarPerfumes(lista) {
+      const contenedor = document.getElementById("lista-perfumes");
+      contenedor.innerHTML = "";
+
+      lista.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "perfume-card";
+        card.innerHTML = `
+          <img src="${p.imagen}" alt="${p.nombre}" class="perfume-img" onerror="this.style.display='none'" />
+          <div class="perfume-info">
+            <h2>${p.nombre}</h2>
+            <div class="detalle">${p.detalle}</div>
+            <div class="precio">$${p.precio.toLocaleString("es-MX")} MXN</div>
+          </div>
+          <button class="btn-agregar" onclick="agregarAlCarrito(${p.id})">+ Agregar</button>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    function filtrarPerfumes() {
+      const texto = document.getElementById("buscador").value.toLowerCase();
+      const filtrados = perfumes.filter(
+        (p) =>
+          p.nombre.toLowerCase().includes(texto) ||
+          p.detalle.toLowerCase().includes(texto)
+      );
