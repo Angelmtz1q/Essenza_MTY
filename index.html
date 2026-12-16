@@ -1,29 +1,4 @@
-[2:43 p. m., 16/12/2026] A: <!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ESSENZA | Luxury Perfume</title>
-  <style>
-    :root {
-      --bg-page: #FAF8F5;
-      --bg-card: #FFFFFF;
-      --bg-dark: #050505;
-      --text-main: #111111;
-      --text-muted: #52525B;
-      --gold: #C5A059;
-      --gold-light: #E6C78A;
-      --border-light: #E4E4E7;
-      --whatsapp: #16A34A;
-      --whatsapp-hover: #15803D;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-page); color: var(--text-main); padding-bottom: 155px; }
-
-    .t…
-[3:25 p. m., 16/12/2026] A: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -70,22 +45,37 @@
     .entregas-lista strong { color: var(--text-main); }
 
     .contenedor-catalogo { max-width: 640px; margin: 26px auto 0; padding: 0 16px; }
-    .catalogo-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111111; padding-bottom: 8px; margin-bottom: 16px; }
+    .catalogo-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111111; padding-bottom: 8px; margin-bottom: 14px; }
     .catalogo-header h2 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1.5px; }
     .catalogo-header span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* FILTROS PRINCIPALES Y SUBCATEGORÍAS */
+    .filtros-principales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .btn-filtro { background-color: #FFFFFF; color: #111111; border: 1px solid #D4D4D8; padding: 11px 8px; border-radius: 5px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; cursor: pointer; transition: 0.15s; }
+    .btn-filtro:hover { border-color: #111111; }
+    .btn-filtro.activo { background-color: #111111; color: var(--gold-light); border-color: #111111; }
+
+    .subfiltros-perfumes { display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; padding: 8px; background-color: #F4F1EA; border: 1px solid #E4DFD3; border-radius: 6px; }
+    .subfiltros-perfumes.visible { display: grid; }
+    .btn-subfiltro { background-color: #FFFFFF; color: #3F3F46; border: 1px solid #D4D4D8; padding: 8px 4px; border-radius: 4px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; transition: 0.15s; }
+    .btn-subfiltro:hover { border-color: var(--gold); }
+    .btn-subfiltro.activo { background-color: var(--gold); color: #050505; border-color: var(--gold); }
 
     .buscador { width: 100%; padding: 13px 16px; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: var(--text-main); font-size: 0.95rem; border-radius: 6px; margin-bottom: 18px; outline: none; }
     .buscador:focus { border-color: #111111; }
 
+    /* TARJETAS UNIFORMES */
     .lista-perfumes { display: flex; flex-direction: column; gap: 12px; }
-    .perfume-card { background-color: var(--bg-card); border: 1px solid var(--border-light); padding: 14px; border-radius: 6px; display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); }
-    .perfume-img { width: 76px; height: 76px; object-fit: cover; border-radius: 4px; background-color: #F4F4F5; border: 1px solid #E4E4E7; flex-shrink: 0; }
-    .perfume-info { flex-grow: 1; }
-    .perfume-info h3 { font-size: 1rem; font-weight: 700; color: #111111; margin-bottom: 3px; }
-    .perfume-info .detalle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
-    .perfume-info .precio { font-size: 1.08rem; font-weight: 800; color: #111111; }
+    .perfume-card { background-color: var(--bg-card); border: 1px solid var(--border-light); padding: 14px; border-radius: 8px; display: flex; align-items: center; gap: 14px; min-height: 118px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
+    .perfume-img-wrap { width: 88px; height: 88px; border-radius: 6px; background-color: #FFFFFF; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center; padding: 6px; flex-shrink: 0; overflow: hidden; }
+    .perfume-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .perfume-info { flex-grow: 1; min-width: 0; }
+    .perfume-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #8A6B2F; background-color: #F7F2E7; border: 1px solid #E6D7B8; padding: 2px 7px; border-radius: 3px; margin-bottom: 5px; }
+    .perfume-info h3 { font-size: 0.98rem; font-weight: 700; color: #111111; margin-bottom: 3px; line-height: 1.25; }
+    .perfume-info .detalle { font-size: 0.79rem; color: var(--text-muted); margin-bottom: 6px; }
+    .perfume-info .precio { font-size: 1.06rem; font-weight: 800; color: #111111; }
 
-    .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 14px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.15s; }
+    .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 13px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.15s; }
     .btn-agregar:hover { background-color: #27272A; }
     .btn-agregar:active { background-color: var(--gold); border-color: var(--gold); color: #050505; }
 
@@ -149,7 +139,23 @@
       <h2>Catálogo</h2>
       <span>Agrega a tu lista</span>
     </div>
-    <input type="text" id="buscador" class="buscador" placeholder="Buscar perfume..." oninput="filtrarPerfumes()" />
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="filtros-principales">
+      <button class="btn-filtro activo" id="btn-cat-todos" onclick="seleccionarPrincipal('todos')">Todos</button>
+      <button class="btn-filtro" id="btn-cat-perfumes" onclick="seleccionarPrincipal('perfumes')">Perfumes</button>
+      <button class="btn-filtro" id="btn-cat-tester" onclick="seleccionarPrincipal('tester')">Tester</button>
+    </div>
+
+    <!-- SUBCATEGORÍAS DE PERFUMES -->
+    <div class="subfiltros-perfumes" id="subfiltros-perfumes">
+      <button class="btn-subfiltro activo" id="btn-sub-todos" onclick="seleccionarSubcategoria('todos')">Todos</button>
+      <button class="btn-subfiltro" id="btn-sub-disenador" onclick="seleccionarSubcategoria('disenador')">Diseñador</button>
+      <button class="btn-subfiltro" id="btn-sub-arabe" onclick="seleccionarSubcategoria('arabe')">Árabe</button>
+      <button class="btn-subfiltro" id="btn-sub-nicho" onclick="seleccionarSubcategoria('nicho')">Nicho</button>
+    </div>
+
+    <input type="text" id="buscador" class="buscador" placeholder="Buscar perfume..." oninput="aplicarFiltros()" />
     <div id="lista-perfumes" class="lista-perfumes"></div>
   </main>
 
@@ -170,14 +176,54 @@
   <script>
     const TELEFONO_WHATSAPP = "528125089993";
 
-    // 👇 AQUÍ AGREGAS MÁS PERFUMES (copia y pega una línea y cambia los datos)
+    // CATEGORÍAS VÁLIDAS:
+    // tipo: "perfumes" (con subcategoria: "disenador", "arabe" o "nicho")
+    // tipo: "tester" (con subcategoria: "tester")
     const perfumes = [
-      { id: 1, nombre: "Versace Eros EDT", detalle: "100 ml • Fresco / Vainilla", precio: 1650, imagen: "eros.jpg" },
-      { id: 2, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda", precio: 1850, imagen: "lemale.jpg" },
-      { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml • Coco / Amaderado", precio: 2350, imagen: "lebeau.jpg" },
-      { id: 4, nombre: "Invictus EDT", detalle: "100 ml • Fresco / Acuático", precio: 1700, imagen: "invictus.jpg" }
+      {
+        id: 1,
+        nombre: "JPG Le Male EDT",
+        detalle: "125 ml • Dulce / Lavanda / Vainilla",
+        precio: 1850,
+        imagen: "LeMaleEdt.125Ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "disenador",
+        etiqueta: "Diseñador"
+      },
+      {
+        id: 2,
+        nombre: "JPG Le Male Le Parfum",
+        detalle: "125 ml • Cardamomo / Iris / Vainilla",
+        precio: 2350,
+        imagen: "LeMaleLeParfum.125Ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "disenador",
+        etiqueta: "Diseñador"
+      },
+      {
+        id: 3,
+        nombre: "JPG Le Beau Le Parfum",
+        detalle: "125 ml • Coco / Haba Tonka / Amaderado",
+        precio: 2350,
+        imagen: "LeBeauLeParfum.125Ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "disenador",
+        etiqueta: "Diseñador"
+      },
+      {
+        id: 4,
+        nombre: "JPG Le Male Elixir",
+        detalle: "125 ml • Miel / Tabaco / Vainilla",
+        precio: 2450,
+        imagen: "LeMaleElixir.125Ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "disenador",
+        etiqueta: "Diseñador"
+      }
     ];
 
+    let filtroPrincipal = "todos";
+    let filtroSubcategoria = "todos";
     let carrito = [];
 
     function crearElemento(tag, clase, texto) {
@@ -187,15 +233,72 @@
       return el;
     }
 
+    function seleccionarPrincipal(cat) {
+      filtroPrincipal = cat;
+      filtroSubcategoria = "todos";
+
+      document.getElementById("btn-cat-todos").classList.toggle("activo", cat === "todos");
+      document.getElementById("btn-cat-perfumes").classList.toggle("activo", cat === "perfumes");
+      document.getElementById("btn-cat-tester").classList.toggle("activo", cat === "tester");
+
+      const barraSub = document.getElementById("subfiltros-perfumes");
+      if (cat === "perfumes") {
+        barraSub.classList.add("visible");
+        actualizarBotonesSub("todos");
+      } else {
+        barraSub.classList.remove("visible");
+      }
+
+      aplicarFiltros();
+    }
+
+    function seleccionarSubcategoria(sub) {
+      filtroSubcategoria = sub;
+      actualizarBotonesSub(sub);
+      aplicarFiltros();
+    }
+
+    function actualizarBotonesSub(sub) {
+      document.getElementById("btn-sub-todos").classList.toggle("activo", sub === "todos");
+      document.getElementById("btn-sub-disenador").classList.toggle("activo", sub === "disenador");
+      document.getElementById("btn-sub-arabe").classList.toggle("activo", sub === "arabe");
+      document.getElementById("btn-sub-nicho").classList.toggle("activo", sub === "nicho");
+    }
+
+    function aplicarFiltros() {
+      const texto = document.getElementById("buscador").value.toLowerCase().trim();
+
+      const filtrados = perfumes.filter(function(p) {
+        const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.detalle.toLowerCase().includes(texto);
+        if (!coincideTexto) return false;
+
+        if (filtroPrincipal === "tester") {
+          return p.tipo === "tester";
+        }
+
+        if (filtroPrincipal === "perfumes") {
+          if (p.tipo !== "perfumes") return false;
+          if (filtroSubcategoria !== "todos") {
+            return p.subcategoria === filtroSubcategoria;
+          }
+          return true;
+        }
+
+        return true;
+      });
+
+      mostrarPerfumes(filtrados);
+    }
+
     function mostrarPerfumes(lista) {
       const contenedor = document.getElementById("lista-perfumes");
       contenedor.innerHTML = "";
 
       if (lista.length === 0) {
-        const vacio = crearElemento("p", "", "No se encontraron fragancias con ese nombre.");
+        const vacio = crearElemento("p", "", "No hay fragancias disponibles en esta categoría por el momento.");
         vacio.style.textAlign = "center";
         vacio.style.color = "#71717A";
-        vacio.style.padding = "20px";
+        vacio.style.padding = "24px 12px";
         contenedor.appendChild(vacio);
         return;
       }
@@ -203,16 +306,20 @@
       lista.forEach(function(p) {
         const card = crearElemento("div", "perfume-card");
 
+        const imgWrap = crearElemento("div", "perfume-img-wrap");
         const img = crearElemento("img", "perfume-img");
         img.src = p.imagen;
         img.alt = p.nombre;
-        img.onerror = function() { this.style.display = "none"; };
+        img.onerror = function() { imgWrap.style.display = "none"; };
+        imgWrap.appendChild(img);
 
         const info = crearElemento("div", "perfume-info");
+        const tag = crearElemento("span", "perfume-tag", p.etiqueta);
         const titulo = crearElemento("h3", "", p.nombre);
         const detalle = crearElemento("div", "detalle", p.detalle);
         const precio = crearElemento("div", "precio", "$" + p.precio.toLocaleString("es-MX") + " MXN");
 
+        info.appendChild(tag);
         info.appendChild(titulo);
         info.appendChild(detalle);
         info.appendChild(precio);
@@ -220,19 +327,11 @@
         const btn = crearElemento("button", "btn-agregar", "+ Agregar");
         btn.onclick = function() { agregarAlCarrito(p.id); };
 
-        card.appendChild(img);
+        card.appendChild(imgWrap);
         card.appendChild(info);
         card.appendChild(btn);
         contenedor.appendChild(card);
       });
-    }
-
-    function filtrarPerfumes() {
-      const texto = document.getElementById("buscador").value.toLowerCase().trim();
-      const filtrados = perfumes.filter(function(p) {
-        return p.nombre.toLowerCase().includes(texto) || p.detalle.toLowerCase().includes(texto);
-      });
-      mostrarPerfumes(filtrados);
     }
 
     function agregarAlCarrito(id) {
@@ -310,8 +409,8 @@
       window.open(url, "_blank");
     }
 
-    // Cargar catálogo al abrir la página
-    mostrarPerfumes(perfumes);
+    // Cargar catálogo inicial
+    aplicarFiltros();
   </script>
 </body>
 </html>
