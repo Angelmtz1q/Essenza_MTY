@@ -229,9 +229,6 @@
   <script>
     const TELEFONO_WHATSAPP = "528125089993";
 
-    // CATEGORÍAS VÁLIDAS:
-    // tipo: "perfumes" (con subcategoria: "disenador", "arabe" o "nicho")
-    // tipo: "tester" (con subcategoria: "tester")
     const perfumes = [
       // --- DISEÑADOR ---
       {
@@ -456,6 +453,7 @@
         subcategoria: "arabe",
         etiqueta: "Árabe"
       },
+
       // --- NUEVOS DISEÑADOR ---
       {
         id: 23,
@@ -600,72 +598,101 @@
         etiqueta: "Árabe"
       },
       {
-  id: 36,
-  nombre: "212 VIP Black",
-  detalle: "100 ml • Aromático / Especiado / Vainilla",
-  precio: 0,
-  imagen: "212VipBlack100ml.jpg",
-  tipo: "perfumes",
-  subcategoria: "disenador",
-  etiqueta: "Diseñador"
-},
-{
-  id: 37,
-  nombre: "Aether Extrait",
-  detalle: "100 ml • Fresco / Verde / Almizclado",
-  precio: 0,
-  imagen: "AetherExtrait100ml.jpg",
-  tipo: "perfumes",
-  subcategoria: "arabe",
-  etiqueta: "Árabe"
-},
-{
-  id: 38,
-  nombre: "Club de Nuit Milestone",
-  detalle: "105 ml • Frutal / Marino / Almizclado",
-  precio: 0,
-  imagen: "ClubDeNuitMilestone105ml.jpg",
-  tipo: "perfumes",
-  subcategoria: "arabe",
-  etiqueta: "Árabe"
-},
-{
-  id: 39,
-  nombre: "Club de Nuit Intense Man",
-  detalle: "105 ml • Cítrico / Ahumado / Amaderado",
-  precio: 0,
-  imagen: "ClubDeNuitIntenseMan105ml.jpg",
-  tipo: "perfumes",
-  subcategoria: "arabe",
-  etiqueta: "Árabe"
-},
-{
-  id: 40,
-  nombre: "Club de Nuit Iconic Blue",
-  detalle: "105 ml • Cítrico / Aromático / Amaderado",
-  precio: 0,
-  imagen: "ClubDeNuitIconicBlue.jpg",
-  tipo: "perfumes",
-  subcategoria: "arabe",
-  etiqueta: "Árabe"
-},
-{
-  id: 41,
-  nombre: "Kaaf Extrait",
-  detalle: "100 ml • Fresco / Acuático / Lavanda",
-  precio: 0,
-  imagen: "KaafExtrait100ml.jpg",
-  tipo: "perfumes",
-  subcategoria: "arabe",
-  etiqueta: "Árabe"
-},
+        id: 42,
+        nombre: "212 VIP Black",
+        detalle: "100 ml • Aromático / Especiado / Vainilla",
+        precio: 0,
+        imagen: "212VipBlack100ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "disenador",
+        etiqueta: "Diseñador"
+      },
+      {
+        id: 37,
+        nombre: "Aether Extrait",
+        detalle: "100 ml • Fresco / Verde / Almizclado",
+        precio: 0,
+        imagen: "AetherExtrait100ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      },
+      {
+        id: 38,
+        nombre: "Club de Nuit Milestone",
+        detalle: "105 ml • Frutal / Marino / Almizclado",
+        precio: 0,
+        imagen: "ClubDeNuitMilestone105ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      },
+      {
+        id: 39,
+        nombre: "Club de Nuit Intense Man",
+        detalle: "105 ml • Cítrico / Ahumado / Amaderado",
+        precio: 0,
+        imagen: "ClubDeNuitIntenseMan105ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      },
+      {
+        id: 40,
+        nombre: "Club de Nuit Iconic Blue",
+        detalle: "105 ml • Cítrico / Aromático / Amaderado",
+        precio: 0,
+        imagen: "ClubDeNuitIconicBlue.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      },
+      {
+        id: 41,
+        nombre: "Kaaf Extrait",
+        detalle: "100 ml • Fresco / Acuático / Lavanda",
+        precio: 0,
+        imagen: "KaafExtrait100ml.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      },
+      {
+        id: 43,
+        nombre: "Lattafa Khamrah",
+        detalle: "100 ml • Canela / Dátil / Vainilla",
+        precio: 0,
+        imagen: "LattafaKhamrah.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      },
+      {
+        id: 44,
+        nombre: "Afnan 9 PM",
+        detalle: "100 ml • Manzana / Vainilla / Ámbar",
+        precio: 0,
+        imagen: "Afnan9PM.jpg",
+        tipo: "perfumes",
+        subcategoria: "arabe",
+        etiqueta: "Árabe"
+      }
     ];
 
     // Precios de decants por tamaño (3 ml, 5 ml, 10 ml)
-    const PRECIOS_DECANT_DEFAULT = { 3: 0, 5: 0, 10: 0 };
+    const PRECIOS_DECANT_DEFAULT = { 3: 60, 5: 90, 10: 140 };
     const PRECIOS_DECANT_POR_PERFUME = {
-      // Ejemplo cuando quieras poner precios distintos a un perfume:
-      // 1: { 3: 140, 5: 220, 10: 400 },
+      3:  { 3: 95,  5: 145, 10: 250 }, // JPG Le Beau Le Parfum
+      4:  { 3: 95,  5: 145, 10: 250 }, // JPG Le Male Elixir
+      12: { 3: 90,  5: 130, 10: 220 }, // Versace Eros EDP
+      14: { 3: 75,  5: 110, 10: 180 }, // Versace Eros Flame
+      20: { 3: 50,  5: 75,  10: 145 }, // Rasasi Hawas Ice
+      21: { 3: 60,  5: 90,  10: 135 }, // Rasasi Hawas For Him
+      25: { 3: 90,  5: 145, 10: 285 }, // Valentino Born in Roma Coral Fantasy
+      26: { 3: 110, 5: 165, 10: 290 }, // Valentino Born in Roma EDT
+      29: { 3: 80,  5: 150, 10: 260 }, // Armani Stronger With You Intensely
+      43: { 3: 60,  5: 85,  10: 125 }, // Lattafa Khamrah
+      44: { 3: 60,  5: 80,  10: 120 }  // Afnan 9 PM
     };
 
     let filtroPrincipal = "todos";
@@ -750,7 +777,6 @@
 
         if (!coincideAroma(p.detalle, aroma)) return false;
 
-        // Si el usuario puso un presupuesto, ocultamos los que están en $0 y los que superan el monto
         if (tienePresupuesto && !Number.isNaN(presupuestoMax)) {
           if (p.precio <= 0 || p.precio > presupuestoMax) return false;
         }
@@ -831,48 +857,52 @@
       if (!contenedor) return;
       contenedor.innerHTML = "";
 
-      perfumes.forEach(function(p) {
-        const mlActual = seleccionDecant[p.id] || 3;
-        const precios = obtenerPreciosDecant(p.id);
-        const precioActual = precios[mlActual] || 0;
+      const idsDecantsActivos = Object.keys(PRECIOS_DECANT_POR_PERFUME).map(Number);
 
-        const card = crearElemento("div", "decant-card");
+      perfumes
+        .filter(function(p) { return idsDecantsActivos.includes(p.id); })
+        .forEach(function(p) {
+          const mlActual = seleccionDecant[p.id] || 3;
+          const precios = obtenerPreciosDecant(p.id);
+          const precioActual = precios[mlActual] || 0;
 
-        const topWrap = crearElemento("div");
-        const imgWrap = crearElemento("div", "decant-img-wrap");
-        const img = crearElemento("img", "decant-img");
-        img.src = p.imagen;
-        img.alt = p.nombre;
-        img.onerror = function() { imgWrap.style.display = "none"; };
-        imgWrap.appendChild(img);
+          const card = crearElemento("div", "decant-card");
 
-        const titulo = crearElemento("h3", "", p.nombre);
+          const topWrap = crearElemento("div");
+          const imgWrap = crearElemento("div", "decant-img-wrap");
+          const img = crearElemento("img", "decant-img");
+          img.src = p.imagen;
+          img.alt = p.nombre;
+          img.onerror = function() { imgWrap.style.display = "none"; };
+          imgWrap.appendChild(img);
 
-        const tamanosWrap = crearElemento("div", "decant-tamanos");
-        [3, 5, 10].forEach(function(ml) {
-          const btnMl = crearElemento("button", "btn-tamano" + (mlActual === ml ? " activo" : ""), ml + " ml");
-          btnMl.type = "button";
-          btnMl.onclick = function() { seleccionarTamanoDecant(p.id, ml); };
-          tamanosWrap.appendChild(btnMl);
+          const titulo = crearElemento("h3", "", p.nombre);
+
+          const tamanosWrap = crearElemento("div", "decant-tamanos");
+          [3, 5, 10].forEach(function(ml) {
+            const btnMl = crearElemento("button", "btn-tamano" + (mlActual === ml ? " activo" : ""), ml + " ml");
+            btnMl.type = "button";
+            btnMl.onclick = function() { seleccionarTamanoDecant(p.id, ml); };
+            tamanosWrap.appendChild(btnMl);
+          });
+
+          topWrap.appendChild(imgWrap);
+          topWrap.appendChild(titulo);
+          topWrap.appendChild(tamanosWrap);
+
+          const bottomWrap = crearElemento("div");
+          const precioEl = crearElemento("div", "decant-precio", "$" + precioActual.toLocaleString("es-MX") + " MXN");
+          const btnAdd = crearElemento("button", "btn-agregar", "+ Agregar");
+          btnAdd.style.width = "100%";
+          btnAdd.onclick = function() { agregarDecantAlCarrito(p.id, mlActual, precioActual); };
+
+          bottomWrap.appendChild(precioEl);
+          bottomWrap.appendChild(btnAdd);
+
+          card.appendChild(topWrap);
+          card.appendChild(bottomWrap);
+          contenedor.appendChild(card);
         });
-
-        topWrap.appendChild(imgWrap);
-        topWrap.appendChild(titulo);
-        topWrap.appendChild(tamanosWrap);
-
-        const bottomWrap = crearElemento("div");
-        const precioEl = crearElemento("div", "decant-precio", "$" + precioActual.toLocaleString("es-MX") + " MXN");
-        const btnAdd = crearElemento("button", "btn-agregar", "+ Agregar");
-        btnAdd.style.width = "100%";
-        btnAdd.onclick = function() { agregarDecantAlCarrito(p.id, mlActual, precioActual); };
-
-        bottomWrap.appendChild(precioEl);
-        bottomWrap.appendChild(btnAdd);
-
-        card.appendChild(topWrap);
-        card.appendChild(bottomWrap);
-        contenedor.appendChild(card);
-      });
     }
 
     function agregarDecantAlCarrito(idPerfume, ml, precio) {
