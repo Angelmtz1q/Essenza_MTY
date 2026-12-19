@@ -69,7 +69,7 @@
     .buscador { width: 100%; padding: 13px 16px; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: var(--text-main); font-size: 0.95rem; border-radius: 6px; margin-bottom: 18px; outline: none; }
     .buscador:focus { border-color: #111111; }
 
-    /* TARJETAS UNIFORMES */
+    /* TARJETAS UNIFORMES (2 POR FILA) */
     .lista-perfumes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .perfume-card { background-color: var(--bg-card); border: 1px solid var(--border-light); padding: 12px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; gap: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
     .perfume-img-wrap { width: 100%; height: 112px; border-radius: 6px; background-color: #FFFFFF; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; }
@@ -82,6 +82,13 @@
     .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 12px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; width: 100%; transition: 0.15s; }
     .btn-agregar:hover { background-color: #27272A; }
     .btn-agregar:active { background-color: var(--gold); border-color: var(--gold); color: #050505; }
+
+    /* PAGINACIÓN */
+    .paginacion { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-pagina { background-color: #FFFFFF; color: #111111; border: 1px solid #D4D4D8; padding: 8px 12px; border-radius: 5px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .btn-pagina:hover:not(:disabled) { border-color: #111111; }
+    .btn-pagina.activa { background-color: #111111; color: var(--gold-light); border-color: #111111; }
+    .btn-pagina:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* APARTADO DE DECANTS (3 ML, 5 ML, 10 ML) */
     .seccion-decants { max-width: 640px; margin: 34px auto 0; padding: 0 16px; }
@@ -200,6 +207,7 @@
 
     <input type="text" id="buscador" class="buscador" placeholder="Buscar perfume..." oninput="aplicarFiltros()" />
     <div id="lista-perfumes" class="lista-perfumes"></div>
+    <div id="paginacion-perfumes" class="paginacion"></div>
   </main>
 
   <!-- APARTADO DE DECANTS -->
@@ -227,6 +235,8 @@
 
   <script>
     const TELEFONO_WHATSAPP = "528125089993";
+    const PERFUMES_POR_PAGINA = 12;
+    const TOP_COTIZADOS_IDS = [4, 3, 2, 1, 24, 25, 26, 29, 27, 12, 14, 20];
 
     const perfumes = [
       // --- DISEÑADOR ---
@@ -678,6 +688,15 @@
       }
     ];
 
+    const perfumesOrdenados = perfumes.slice().sort(function(a, b) {
+      const idxA = TOP_COTIZADOS_IDS.indexOf(a.id);
+      const idxB = TOP_COTIZADOS_IDS.indexOf(b.id);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a.id - b.id;
+    });
+
     // Precios de decants por tamaño (3 ml, 5 ml, 10 ml)
     const PRECIOS_DECANT_DEFAULT = { 3: 60, 5: 90, 10: 140 };
     const PRECIOS_DECANT_POR_PERFUME = {
@@ -696,6 +715,7 @@
 
     let filtroPrincipal = "todos";
     let filtroSubcategoria = "todos";
+    let paginaActual = 1;
     let seleccionDecant = {};
     let carrito = [];
 
@@ -763,14 +783,16 @@
       return d.includes(aromaSeleccionado);
     }
 
-    function aplicarFiltros() {
+    function aplicarFiltros(reiniciarPagina = true) {
+      if (reiniciarPagina) paginaActual = 1;
+
       const texto = document.getElementById("buscador").value.toLowerCase().trim();
       const aroma = document.getElementById("filtro-aroma").value;
       const presupuestoRaw = document.getElementById("filtro-presupuesto").value.trim();
       const tienePresupuesto = presupuestoRaw !== "";
       const presupuestoMax = tienePresupuesto ? Number(presupuestoRaw) : null;
 
-      const filtrados = perfumes.filter(function(p) {
+      const filtrados = perfumesOrdenados.filter(function(p) {
         const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.detalle.toLowerCase().includes(texto);
         if (!coincideTexto) return false;
 
@@ -798,11 +820,47 @@
       mostrarPerfumes(filtrados);
     }
 
+    function cambiarPagina(nuevaPagina, totalPaginas) {
+      if (nuevaPagina < 1 || nuevaPagina > totalPaginas) return;
+      paginaActual = nuevaPagina;
+      aplicarFiltros(false);
+      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderPaginacion(totalItems) {
+      const pagEl = document.getElementById("paginacion-perfumes");
+      if (!pagEl) return;
+      pagEl.innerHTML = "";
+
+      const totalPaginas = Math.ceil(totalItems / PERFUMES_POR_PAGINA);
+      if (totalPaginas <= 1) return;
+
+      const btnPrev = crearElemento("button", "btn-pagina", "Anterior");
+      btnPrev.type = "button";
+      btnPrev.disabled = paginaActual === 1;
+      btnPrev.onclick = function() { cambiarPagina(paginaActual - 1, totalPaginas); };
+      pagEl.appendChild(btnPrev);
+
+      for (let i = 1; i <= totalPaginas; i++) {
+        const btnNum = crearElemento("button", "btn-pagina" + (i === paginaActual ? " activa" : ""), String(i));
+        btnNum.type = "button";
+        btnNum.onclick = function() { cambiarPagina(i, totalPaginas); };
+        pagEl.appendChild(btnNum);
+      }
+
+      const btnNext = crearElemento("button", "btn-pagina", "Siguiente");
+      btnNext.type = "button";
+      btnNext.disabled = paginaActual === totalPaginas;
+      btnNext.onclick = function() { cambiarPagina(paginaActual + 1, totalPaginas); };
+      pagEl.appendChild(btnNext);
+    }
+
     function mostrarPerfumes(lista) {
       const contenedor = document.getElementById("lista-perfumes");
       contenedor.innerHTML = "";
 
       if (lista.length === 0) {
+        renderPaginacion(0);
         const vacio = crearElemento("p", "", "No hay fragancias que coincidan con esos filtros por el momento.");
         vacio.style.textAlign = "center";
         vacio.style.color = "#71717A";
@@ -811,7 +869,13 @@
         return;
       }
 
-      lista.forEach(function(p) {
+      const totalPaginas = Math.ceil(lista.length / PERFUMES_POR_PAGINA);
+      if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+
+      const inicio = (paginaActual - 1) * PERFUMES_POR_PAGINA;
+      const paginaItems = lista.slice(inicio, inicio + PERFUMES_POR_PAGINA);
+
+      paginaItems.forEach(function(p) {
         const card = crearElemento("div", "perfume-card");
 
         const imgWrap = crearElemento("div", "perfume-img-wrap");
@@ -840,6 +904,8 @@
         card.appendChild(btn);
         contenedor.appendChild(card);
       });
+
+      renderPaginacion(lista.length);
     }
 
     function obtenerPreciosDecant(idPerfume) {
