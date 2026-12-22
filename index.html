@@ -119,8 +119,17 @@
     .btn-wa-ficha { background: var(--whatsapp); color: #FFFFFF; border: none; padding: 11px 14px; border-radius: 4px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; cursor: pointer; }
     .btn-wa-ficha:hover { background: var(--whatsapp-hover); }
     .ficha-bloque { border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 12px; }
+    .ficha-bloque.ficha-notas-box {
+      background-color: #FCF9F2;
+      border: 1px solid #EADDC2;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin-top: 14px;
+    }
     .ficha-bloque h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; color: #8A6B2F; }
     .nota-fila { display: flex; gap: 8px; align-items: baseline; font-size: 0.86rem; margin-bottom: 6px; }
+    .nota-fila:last-child { margin-bottom: 0; }
     .nota-fila strong { min-width: 68px; color: #111111; }
 
     footer { text-align: center; padding: 32px 16px 12px; color: var(--text-muted); font-size: 0.82rem; }
@@ -1149,7 +1158,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="ficha-bloque">' +
+        '<div class="ficha-bloque ficha-notas-box">' +
           '<h4>Notas olfativas</h4>' +
           '<div class="nota-fila"><strong>Salida:</strong><span>' + salida + '</span></div>' +
           '<div class="nota-fila"><strong>Corazón:</strong><span>' + corazon + '</span></div>' +
