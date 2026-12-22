@@ -72,11 +72,12 @@
     /* TARJETAS UNIFORMES (2 POR FILA) */
     .lista-perfumes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .perfume-card { background-color: var(--bg-card); border: 1px solid var(--border-light); padding: 12px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; gap: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
-    .perfume-img-wrap { width: 100%; height: 112px; border-radius: 6px; background-color: #FFFFFF; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; }
+    .perfume-img-wrap { width: 100%; height: 112px; border-radius: 6px; background-color: #FFFFFF; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; cursor: pointer; }
     .perfume-img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .perfume-info { width: 100%; min-width: 0; }
     .perfume-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #8A6B2F; background-color: #F7F2E7; border: 1px solid #E6D7B8; padding: 2px 7px; border-radius: 3px; margin-bottom: 5px; }
-    .perfume-info h3 { font-size: 0.92rem; font-weight: 700; color: #111111; margin-bottom: 3px; line-height: 1.25; }
+    .perfume-info h3 { font-size: 0.92rem; font-weight: 700; color: #111111; margin-bottom: 3px; line-height: 1.25; cursor: pointer; }
+    .perfume-info h3:hover { text-decoration: underline; }
     .perfume-info .detalle { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 6px; }
     .perfume-info .precio { font-size: 1rem; font-weight: 800; color: #111111; }
     .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 12px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; width: 100%; transition: 0.15s; }
@@ -94,13 +95,33 @@
     .seccion-decants { max-width: 640px; margin: 34px auto 0; padding: 0 16px; }
     .decants-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .decant-card { background-color: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; justify-content: space-between; }
-    .decant-img-wrap { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .decant-img-wrap { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; cursor: pointer; }
     .decant-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-    .decant-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; line-height: 1.25; }
+    .decant-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; line-height: 1.25; cursor: pointer; }
+    .decant-card h3:hover { text-decoration: underline; }
     .decant-tamanos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 8px; }
     .btn-tamano { padding: 6px 4px; font-size: 0.72rem; font-weight: 700; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: #111111; border-radius: 4px; cursor: pointer; }
     .btn-tamano.activo { background-color: #111111; color: var(--gold-light); border-color: #111111; }
     .decant-precio { font-size: 0.96rem; font-weight: 800; color: #111111; margin-bottom: 8px; }
+
+    /* MODAL / FICHA AMPLIADA */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 5, 5, 0.74); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 250; }
+    .modal-backdrop.abierto { display: flex; }
+    .modal-ficha { background: var(--bg-card); color: var(--text-main); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; border-radius: 10px; border: 1px solid var(--border-light); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); padding: 18px; position: relative; }
+    .modal-cerrar { position: sticky; top: 0; float: right; background: #111111; color: #FFFFFF; border: none; width: 34px; height: 34px; border-radius: 999px; font-weight: 700; cursor: pointer; z-index: 2; }
+    .ficha-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; clear: both; }
+    .ficha-img-box { background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 8px; padding: 14px; height: 250px; display: flex; align-items: center; justify-content: center; }
+    .ficha-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ficha-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .ficha-chip { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #F4F1EA; border: 1px solid #E4DFD3; color: #111111; }
+    .ficha-precio { font-size: 1.35rem; font-weight: 800; margin: 8px 0 12px; }
+    .ficha-acciones { display: grid; gap: 8px; margin-bottom: 14px; }
+    .btn-wa-ficha { background: var(--whatsapp); color: #FFFFFF; border: none; padding: 11px 14px; border-radius: 4px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; cursor: pointer; }
+    .btn-wa-ficha:hover { background: var(--whatsapp-hover); }
+    .ficha-bloque { border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 12px; }
+    .ficha-bloque h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; color: #8A6B2F; }
+    .nota-fila { display: flex; gap: 8px; align-items: baseline; font-size: 0.86rem; margin-bottom: 6px; }
+    .nota-fila strong { min-width: 68px; color: #111111; }
 
     footer { text-align: center; padding: 32px 16px 12px; color: var(--text-muted); font-size: 0.82rem; }
     footer a { color: #111111; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold); }
@@ -116,6 +137,11 @@
     .btn-whatsapp { background-color: var(--whatsapp); color: #FFFFFF; border: none; padding: 12px 18px; border-radius: 4px; font-weight: 700; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
     .btn-whatsapp:hover:not(:disabled) { background-color: var(--whatsapp-hover); }
     .btn-whatsapp:disabled { background-color: #27272A; color: #71717A; cursor: not-allowed; }
+
+    @media (max-width: 560px) {
+      .ficha-grid { grid-template-columns: 1fr; }
+      .ficha-img-box { height: 210px; }
+    }
 
     @media (max-width: 480px) {
       .filtros-extra { grid-template-columns: 1fr; }
@@ -165,7 +191,7 @@
   <main id="catalogo" class="contenedor-catalogo">
     <div class="catalogo-header">
       <h2>Catálogo</h2>
-      <span>Agrega a tu lista</span>
+      <span>Toca la foto para ver ficha</span>
     </div>
 
     <!-- BOTONES PRINCIPALES -->
@@ -218,6 +244,14 @@
     </div>
     <div id="lista-decants" class="decants-grid"></div>
   </section>
+
+  <!-- MODAL / FICHA AMPLIADA -->
+  <div id="modal-ficha" class="modal-backdrop" onclick="cerrarModalFondo(event)">
+    <div class="modal-ficha" role="dialog" aria-modal="true">
+      <button type="button" class="modal-cerrar" onclick="cerrarFicha()" aria-label="Cerrar">✕</button>
+      <div id="modal-ficha-contenido"></div>
+    </div>
+  </div>
 
   <footer>
     Síguenos en Instagram: <a href="https://instagram.com/_essenza_mty" target="_blank">@_essenza_mty</a>
@@ -688,6 +722,81 @@
       }
     ];
 
+    const FICHA_PERFUMES = {
+      1: {
+        marca: "Jean Paul Gaultier",
+        genero: "Hombre",
+        salida: "Lavanda, Menta, Bergamota",
+        corazon: "Canela, Flor de azahar, Comino",
+        fondo: "Vainilla, Haba tonka, Ámbar, Sándalo",
+        uso: "Versátil para salidas casuales, tarde o noche fresca."
+      },
+      2: {
+        marca: "Jean Paul Gaultier",
+        genero: "Hombre",
+        salida: "Cardamomo",
+        corazon: "Lavanda, Iris",
+        fondo: "Vainilla, Notas orientales, Madera",
+        uso: "Citas, cenas, eventos formales y climas templados o fríos."
+      },
+      3: {
+        marca: "Jean Paul Gaultier",
+        genero: "Hombre",
+        salida: "Piña, Iris, Jengibre, Ciprés",
+        corazon: "Coco, Notas amaderadas",
+        fondo: "Haba tonka, Sándalo, Ámbar gris",
+        uso: "Noches tropicales, antro o citas con presencia dulce y limpia."
+      },
+      4: {
+        marca: "Jean Paul Gaultier",
+        genero: "Hombre",
+        salida: "Lavanda, Menta",
+        corazon: "Miel, Benjuí",
+        fondo: "Haba tonka, Vainilla, Tabaco",
+        uso: "Noches frescas, invierno, antro o citas; proyección fuerte."
+      },
+      20: {
+        marca: "Rasasi",
+        genero: "Hombre",
+        salida: "Manzana, Bergamota, Limón, Flor de azahar",
+        corazon: "Ciruela, Cardamomo, Canela",
+        fondo: "Almizcle, Ámbar, Madera de deriva",
+        uso: "Diario, calor de Monterrey, escuela, gym o salidas de día."
+      },
+      24: {
+        marca: "Valentino",
+        genero: "Hombre",
+        salida: "Vainilla",
+        corazon: "Lavanda",
+        fondo: "Vetiver",
+        uso: "Noches, citas y eventos elegantes con estela moderna."
+      },
+      29: {
+        marca: "Giorgio Armani",
+        genero: "Hombre",
+        salida: "Pimienta rosa, Enebro, Violeta",
+        corazon: "Toffee, Canela, Lavanda, Salvia",
+        fondo: "Vainilla, Ámbar, Gamuza, Ante",
+        uso: "Invierno, noches, citas y reuniones donde buscas destacar."
+      },
+      43: {
+        marca: "Lattafa",
+        genero: "Unisex",
+        salida: "Canela, Nuez moscada, Bergamota",
+        corazon: "Dátiles, Praliné, Nardos, Mahonial",
+        fondo: "Vainilla, Haba tonka, Mirra, Benjuí",
+        uso: "Clima frío o aire acondicionado, noches y ocasiones especiales."
+      },
+      44: {
+        marca: "Afnan",
+        genero: "Hombre",
+        salida: "Manzana, Canela, Lavanda silvestre, Bergamota",
+        corazon: "Flor de azahar, Lirio de los valles",
+        fondo: "Vainilla, Haba tonka, Ámbar, Pachulí",
+        uso: "Salidas nocturnas, antro o tardes frescas; excelente relación precio-duración."
+      }
+    };
+
     const perfumesOrdenados = perfumes.slice().sort(function(a, b) {
       const idxA = TOP_COTIZADOS_IDS.indexOf(a.id);
       const idxB = TOP_COTIZADOS_IDS.indexOf(b.id);
@@ -884,10 +993,12 @@
         img.alt = p.nombre;
         img.onerror = function() { imgWrap.style.display = "none"; };
         imgWrap.appendChild(img);
+        imgWrap.onclick = function() { abrirFicha(p.id, "botella"); };
 
         const info = crearElemento("div", "perfume-info");
         const tag = crearElemento("span", "perfume-tag", p.etiqueta);
         const titulo = crearElemento("h3", "", p.nombre);
+        titulo.onclick = function() { abrirFicha(p.id, "botella"); };
         const detalle = crearElemento("div", "detalle", p.detalle);
         const precio = crearElemento("div", "precio", "$" + p.precio.toLocaleString("es-MX") + " MXN");
 
@@ -940,8 +1051,10 @@
           img.alt = p.nombre;
           img.onerror = function() { imgWrap.style.display = "none"; };
           imgWrap.appendChild(img);
+          imgWrap.onclick = function() { abrirFicha(p.id, "decant"); };
 
           const titulo = crearElemento("h3", "", p.nombre);
+          titulo.onclick = function() { abrirFicha(p.id, "decant"); };
 
           const tamanosWrap = crearElemento("div", "decant-tamanos");
           [3, 5, 10].forEach(function(ml) {
@@ -968,6 +1081,103 @@
           card.appendChild(bottomWrap);
           contenedor.appendChild(card);
         });
+    }
+
+    function inferirMarca(nombre) {
+      const prefijos = [
+        "JPG", "Versace", "Armaf", "Rasasi", "Valentino", "Armani",
+        "Lattafa", "Lataffa", "Bharara", "Aether", "Club de Nuit", "Kaaf", "Afnan", "212 VIP"
+      ];
+      const encontrada = prefijos.find(function(pref) {
+        return nombre.toLowerCase().startsWith(pref.toLowerCase());
+      });
+      if (!encontrada) return "Perfumería";
+      if (encontrada === "JPG") return "Jean Paul Gaultier";
+      if (encontrada === "Lataffa") return "Lattafa";
+      return encontrada;
+    }
+
+    function inferirGenero(nombre) {
+      const n = nombre.toLowerCase();
+      if (n.includes("yara") || n.includes("pink")) return "Mujer / Unisex";
+      if (n.includes("khamrah")) return "Unisex";
+      return "Hombre";
+    }
+
+    function abrirFicha(id, modo = "botella") {
+      const p = perfumes.find(function(item) { return item.id === id; });
+      if (!p) return;
+
+      const extra = FICHA_PERFUMES[id] || {};
+      const marca = extra.marca || inferirMarca(p.nombre);
+      const genero = extra.genero || inferirGenero(p.nombre);
+      const esDecant = modo === "decant";
+      const ml = seleccionDecant[id] || 3;
+      const precioMostrar = esDecant ? (obtenerPreciosDecant(id)[ml] || 0) : p.precio;
+
+      const partesDetalle = p.detalle.split("•");
+      const notasBase = (partesDetalle[1] || p.detalle).trim();
+      const salida = extra.salida || notasBase;
+      const corazon = extra.corazon || "Acorde principal por confirmar";
+      const fondo = extra.fondo || "Maderas, ámbar o almizcle";
+      const uso = extra.uso || "Fragancia versátil para el día a día; ideal para probar en piel antes de elegir botella.";
+
+      const accionAgregar = esDecant
+        ? "agregarDecantAlCarrito(" + p.id + "," + ml + "," + precioMostrar + ")"
+        : "agregarAlCarrito(" + p.id + ")";
+
+      const nombreEsc = p.nombre.replace(/'/g, "\\'");
+      const marcaEsc = marca.replace(/'/g, "\\'");
+
+      const cont = document.getElementById("modal-ficha-contenido");
+      cont.innerHTML =
+        '<div class="ficha-grid">' +
+          '<div class="ficha-img-box"><img src="' + p.imagen + '" alt="' + p.nombre + '"></div>' +
+          '<div>' +
+            '<div class="ficha-badges">' +
+              '<span class="ficha-chip">' + marca + '</span>' +
+              '<span class="ficha-chip">' + p.etiqueta + '</span>' +
+              '<span class="ficha-chip">' + genero + '</span>' +
+              '<span class="ficha-chip">' + (esDecant ? "Decant " + ml + " ml" : "Botella") + '</span>' +
+            '</div>' +
+            '<h3 style="font-size:1.2rem;margin-bottom:4px;">' + p.nombre + '</h3>' +
+            '<div style="font-size:0.82rem;color:var(--text-muted);">' + p.detalle + '</div>' +
+            '<div class="ficha-precio">$' + precioMostrar.toLocaleString("es-MX") + ' MXN</div>' +
+            '<div class="ficha-acciones">' +
+              '<button type="button" class="btn-agregar" onclick="' + accionAgregar + ';cerrarFicha();">+ Agregar al carrito</button>' +
+              '<button type="button" class="btn-wa-ficha" onclick="preguntarPerfumeWhatsApp(\'' + nombreEsc + '\',\'' + marcaEsc + '\')">Preguntar por WhatsApp</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ficha-bloque">' +
+          '<h4>Notas olfativas</h4>' +
+          '<div class="nota-fila"><strong>Salida:</strong><span>' + salida + '</span></div>' +
+          '<div class="nota-fila"><strong>Corazón:</strong><span>' + corazon + '</span></div>' +
+          '<div class="nota-fila"><strong>Fondo:</strong><span>' + fondo + '</span></div>' +
+        '</div>' +
+        '<div class="ficha-bloque">' +
+          '<h4>Cuándo usarlo</h4>' +
+          '<p style="font-size:0.88rem;line-height:1.5;color:var(--text-muted);">' + uso + '</p>' +
+        '</div>';
+
+      document.getElementById("modal-ficha").classList.add("abierto");
+    }
+
+    function cerrarFicha() {
+      document.getElementById("modal-ficha").classList.remove("abierto");
+    }
+
+    function cerrarModalFondo(e) {
+      if (e.target.id === "modal-ficha") cerrarFicha();
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") cerrarFicha();
+    });
+
+    function preguntarPerfumeWhatsApp(nombre, marca) {
+      const msg = "Hola ESSENZA, me interesa " + marca + " - " + nombre + ". ¿Me das info de disponibilidad y entrega?";
+      window.open("https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
     }
 
     function agregarDecantAlCarrito(idPerfume, ml, precio) {
