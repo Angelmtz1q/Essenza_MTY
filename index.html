@@ -1,29 +1,4 @@
-[10:38 p. m., 21/12/2026] A: <!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ESSENZA | Luxury Perfume</title>
-  <style>
-    :root {
-      --bg-page: #FAF8F5;
-      --bg-card: #FFFFFF;
-      --bg-dark: #050505;
-      --text-main: #111111;
-      --text-muted: #52525B;
-      --gold: #C5A059;
-      --gold-light: #E6C78A;
-      --border-light: #E4E4E7;
-      --whatsapp: #16A34A;
-      --whatsapp-hover: #15803D;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-page); color: var(--text-main); padding-bottom: 165px; }
-
-    .t…
-[11:04 p. m., 21/12/2026] A: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -49,7 +24,7 @@
 
     .top-bar { background-color: #18181B; color: var(--gold-light); text-align: center; font-size: 0.75rem; letter-spacing: 1px; padding: 8px 12px; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid #27272A; }
 
-    /* PESTAÑA / MENÚ LATERAL IZQUIERDO */
+    /* BARRA LATERAL FIJA EN ESCRITORIO + PESTAÑA EN MÓVIL */
     .menu-tab-btn {
       position: fixed;
       left: 0;
@@ -144,6 +119,53 @@
       transition: 0.15s;
     }
     .sidebar-link:hover { border-color: var(--gold); color: var(--gold-light); }
+    .sidebar-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+    @media (min-width: 900px) {
+      .menu-tab-btn,
+      .sidebar-backdrop,
+      .sidebar-close { display: none !important; }
+
+      .sidebar-nav {
+        width: 92px;
+        max-width: 92px;
+        transform: none !important;
+        padding: 16px 8px;
+        align-items: center;
+        gap: 14px;
+        z-index: 120;
+        border-right: 1px solid #27272A;
+      }
+
+      .sidebar-head {
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        padding-bottom: 10px;
+        margin-bottom: 2px;
+      }
+
+      .sidebar-title { font-size: 0.68rem; letter-spacing: 0.6px; }
+
+      .sidebar-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 11px 6px;
+        border-radius: 14px;
+        text-align: center;
+        font-size: 0.72rem;
+      }
+
+      .top-bar,
+      .hero,
+      .info-entregas,
+      .contenedor-catalogo,
+      .seccion-decants,
+      footer {
+        margin-left: 92px;
+      }
+    }
 
     .hero { background-color: var(--bg-dark); color: #FFFFFF; padding: 32px 20px 40px; text-align: center; border-bottom: 3px solid var(--gold); }
     .hero-contenido { max-width: 640px; margin: 0 auto; }
@@ -283,7 +305,7 @@
 
   <div class="top-bar">Los precios más bajos de todo México • Envíos desde $180 MXN</div>
 
-  <!-- PESTAÑA LATERAL IZQUIERDA -->
+  <!-- PESTAÑA LATERAL IZQUIERDA (MÓVIL) / BARRA FIJA (ESCRITORIO) -->
   <button type="button" class="menu-tab-btn" onclick="abrirMenuLateral()" aria-label="Abrir menú">
     <span>Menú</span>
     <span id="badge-carrito" class="menu-badge">0</span>
@@ -296,12 +318,26 @@
       <button type="button" class="sidebar-close" onclick="cerrarMenuLateral()" aria-label="Cerrar menú">✕</button>
     </div>
     <button type="button" class="sidebar-link" onclick="irSeccion('catalogo')">
+      <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
       <span>Catálogo</span>
     </button>
     <button type="button" class="sidebar-link" onclick="irSeccion('decants')">
+      <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3c3.5 4.8 6 8.3 6 11.4a6 6 0 1 1-12 0C6 11.3 8.5 7.8 12 3z"></path>
+      </svg>
       <span>Decants</span>
     </button>
     <button type="button" class="sidebar-link" onclick="abrirCarritoModal()">
+      <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="20" r="1.5"></circle>
+        <circle cx="18" cy="20" r="1.5"></circle>
+        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+      </svg>
       <span>Carrito</span>
       <span id="badge-carrito-menu" class="menu-badge">0</span>
     </button>
