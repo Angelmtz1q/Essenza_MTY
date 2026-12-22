@@ -16,250 +16,265 @@
       --border-light: #E4E4E7;
       --whatsapp: #16A34A;
       --whatsapp-hover: #15803D;
+      --rail-width: 72px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-page); color: var(--text-main); padding-bottom: 36px; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding-bottom: 36px;
+      padding-left: calc(var(--rail-width) + env(safe-area-inset-left, 0px));
+      overflow-x: hidden;
+    }
 
-    .top-bar { background-color: #18181B; color: var(--gold-light); text-align: center; font-size: 0.75rem; letter-spacing: 1px; padding: 8px 12px; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid #27272A; }
-
-    /* BARRA LATERAL FIJA EN ESCRITORIO + PESTAÑA EN MÓVIL */
-    .menu-tab-btn {
-      position: fixed;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 160;
-      background-color: #111111;
+    .top-bar {
+      background-color: #18181B;
       color: var(--gold-light);
-      border: 1px solid var(--gold);
-      border-left: none;
-      border-radius: 0 999px 999px 0;
-      padding: 11px 14px 11px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .menu-badge {
-      background-color: var(--gold);
-      color: #050505;
-      border-radius: 999px;
-      padding: 1px 7px;
+      text-align: center;
       font-size: 0.72rem;
-      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 8px 10px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid #27272A;
     }
 
-    .sidebar-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 5, 5, 0.55);
-      display: none;
-      z-index: 210;
-    }
-    .sidebar-backdrop.abierto { display: block; }
-
+    /* BARRA LATERAL FIJA */
     .sidebar-nav {
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      width: 265px;
-      max-width: 82vw;
+      width: calc(var(--rail-width) + env(safe-area-inset-left, 0px));
+      padding-left: env(safe-area-inset-left, 0px);
       background-color: #111111;
       color: #FFFFFF;
-      border-right: 2px solid var(--gold);
-      padding: 20px 16px;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-      z-index: 220;
+      border-right: 1px solid #27272A;
+      padding-top: 14px;
+      padding-right: 6px;
+      padding-bottom: 14px;
+      z-index: 160;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .sidebar-nav.abierto { transform: translateX(0); }
-    .sidebar-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #27272A;
-      margin-bottom: 6px;
+      gap: 12px;
     }
-    .sidebar-title { color: var(--gold-light); font-size: 0.85rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-    .sidebar-close {
-      background: #27272A;
-      color: #FFFFFF;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
+    .sidebar-head {
+      width: 100%;
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #27272A;
+      margin-bottom: 2px;
+    }
+    .sidebar-title {
+      color: var(--gold-light);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
     .sidebar-link {
       width: 100%;
-      text-align: left;
       background: #18181B;
       color: #FFFFFF;
       border: 1px solid #27272A;
-      border-radius: 999px;
-      padding: 12px 16px;
-      font-size: 0.86rem;
+      border-radius: 14px;
+      padding: 10px 4px;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      justify-content: center;
       align-items: center;
+      gap: 5px;
+      text-align: center;
       transition: 0.15s;
     }
-    .sidebar-link:hover { border-color: var(--gold); color: var(--gold-light); }
+    .sidebar-link:hover,
+    .sidebar-link:active { border-color: var(--gold); color: var(--gold-light); }
     .sidebar-icon { width: 20px; height: 20px; flex-shrink: 0; }
-
-    @media (min-width: 900px) {
-      .menu-tab-btn,
-      .sidebar-backdrop,
-      .sidebar-close { display: none !important; }
-
-      .sidebar-nav {
-        width: 92px;
-        max-width: 92px;
-        transform: none !important;
-        padding: 16px 8px;
-        align-items: center;
-        gap: 14px;
-        z-index: 120;
-        border-right: 1px solid #27272A;
-      }
-
-      .sidebar-head {
-        flex-direction: column;
-        justify-content: center;
-        width: 100%;
-        padding-bottom: 10px;
-        margin-bottom: 2px;
-      }
-
-      .sidebar-title { font-size: 0.68rem; letter-spacing: 0.6px; }
-
-      .sidebar-link {
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        padding: 11px 6px;
-        border-radius: 14px;
-        text-align: center;
-        font-size: 0.72rem;
-      }
-
-      .top-bar,
-      .hero,
-      .info-entregas,
-      .contenedor-catalogo,
-      .seccion-decants,
-      footer {
-        margin-left: 92px;
-      }
+    .menu-badge {
+      background-color: var(--gold);
+      color: #050505;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.3;
     }
 
-    .hero { background-color: var(--bg-dark); color: #FFFFFF; padding: 32px 20px 40px; text-align: center; border-bottom: 3px solid var(--gold); }
+    @media (min-width: 900px) {
+      :root { --rail-width: 92px; }
+      .sidebar-title { font-size: 0.68rem; }
+      .sidebar-link { padding: 11px 6px; font-size: 0.72rem; }
+    }
+
+    .hero { background-color: var(--bg-dark); color: #FFFFFF; padding: 28px 16px 36px; text-align: center; border-bottom: 3px solid var(--gold); }
     .hero-contenido { max-width: 640px; margin: 0 auto; }
-    .logo-img { max-width: 260px; width: 75%; height: auto; margin: 0 auto 14px; display: block; }
+    .logo-img { max-width: 240px; width: 72%; height: auto; margin: 0 auto 14px; display: block; }
 
-    .hero-desc { color: #D4D4D8; font-size: 0.95rem; line-height: 1.5; max-width: 480px; margin: 0 auto 24px; }
-    .hero-acciones { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .btn-primario { background-color: var(--gold); color: #050505; text-decoration: none; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.8px; text-transform: uppercase; padding: 13px 26px; border-radius: 999px; }
-    .btn-secundario { background-color: transparent; color: #FFFFFF; border: 1px solid #52525B; text-decoration: none; font-weight: 600; font-size: 0.85rem; padding: 13px 20px; border-radius: 999px; }
+    .hero-desc { color: #D4D4D8; font-size: 0.9rem; line-height: 1.5; max-width: 480px; margin: 0 auto 22px; }
+    .hero-acciones { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn-primario { background-color: var(--gold); color: #050505; text-decoration: none; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.7px; text-transform: uppercase; padding: 12px 22px; border-radius: 999px; }
+    .btn-secundario { background-color: transparent; color: #FFFFFF; border: 1px solid #52525B; text-decoration: none; font-weight: 600; font-size: 0.82rem; padding: 12px 18px; border-radius: 999px; }
 
-    .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid #27272A; padding-top: 22px; }
-    .pilar { padding: 8px 4px; }
-    .pilar-titulo { color: var(--gold-light); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .pilar-texto { color: #A1A1AA; font-size: 0.74rem; line-height: 1.35; }
+    .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid #27272A; padding-top: 20px; }
+    .pilar { padding: 6px 2px; }
+    .pilar-titulo { color: var(--gold-light); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .pilar-texto { color: #A1A1AA; font-size: 0.7rem; line-height: 1.35; }
 
-    .info-entregas { max-width: 640px; margin: 24px auto 0; padding: 0 16px; }
-    .entregas-box { background-color: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--gold); padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); }
-    .entregas-box h2 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; color: var(--text-main); }
-    .entregas-lista { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+    .info-entregas { max-width: 640px; margin: 22px auto 0; padding: 0 12px; }
+    .entregas-box { background-color: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--gold); padding: 14px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); }
+    .entregas-box h2 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; color: var(--text-main); }
+    .entregas-lista { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
     .entregas-lista strong { color: var(--text-main); }
 
-    .contenedor-catalogo { max-width: 640px; margin: 26px auto 0; padding: 0 16px; }
-    .catalogo-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111111; padding-bottom: 8px; margin-bottom: 14px; }
-    .catalogo-header h2 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1.5px; }
-    .catalogo-header span { font-size: 0.78rem; color: var(--text-muted); }
+    .contenedor-catalogo { max-width: 640px; margin: 24px auto 0; padding: 0 12px; }
+    .catalogo-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111111; padding-bottom: 8px; margin-bottom: 14px; gap: 8px; }
+    .catalogo-header h2 { font-size: 1.08rem; text-transform: uppercase; letter-spacing: 1.3px; }
+    .catalogo-header span { font-size: 0.74rem; color: var(--text-muted); }
 
     /* FILTROS PRINCIPALES Y SUBCATEGORÍAS */
-    .filtros-principales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .btn-filtro { background-color: #FFFFFF; color: #111111; border: 1px solid #D4D4D8; padding: 11px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; cursor: pointer; transition: 0.15s; }
+    .filtros-principales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .btn-filtro { background-color: #FFFFFF; color: #111111; border: 1px solid #D4D4D8; padding: 10px 6px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; transition: 0.15s; }
     .btn-filtro:hover { border-color: #111111; }
     .btn-filtro.activo { background-color: #111111; color: var(--gold-light); border-color: #111111; }
 
-    .subfiltros-perfumes { display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; padding: 8px; background-color: #F4F1EA; border: 1px solid #E4DFD3; border-radius: 14px; }
+    .subfiltros-perfumes { display: none; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 14px; padding: 7px; background-color: #F4F1EA; border: 1px solid #E4DFD3; border-radius: 14px; }
     .subfiltros-perfumes.visible { display: grid; }
-    .btn-subfiltro { background-color: #FFFFFF; color: #3F3F46; border: 1px solid #D4D4D8; padding: 8px 4px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; transition: 0.15s; }
+    .btn-subfiltro { background-color: #FFFFFF; color: #3F3F46; border: 1px solid #D4D4D8; padding: 7px 3px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; cursor: pointer; transition: 0.15s; }
     .btn-subfiltro:hover { border-color: var(--gold); }
     .btn-subfiltro.activo { background-color: var(--gold); color: #050505; border-color: var(--gold); }
 
     /* PREFERENCIAS DE AROMA Y PRESUPUESTO */
     .filtros-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .campo-extra { width: 100%; padding: 11px 14px; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: var(--text-main); font-size: 0.86rem; border-radius: 999px; outline: none; }
+    .campo-extra { width: 100%; padding: 10px 14px; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: var(--text-main); font-size: 0.84rem; border-radius: 999px; outline: none; }
     .campo-extra:focus { border-color: #111111; }
 
-    .buscador { width: 100%; padding: 13px 18px; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: var(--text-main); font-size: 0.95rem; border-radius: 999px; margin-bottom: 18px; outline: none; }
+    .buscador { width: 100%; padding: 12px 16px; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: var(--text-main); font-size: 0.9rem; border-radius: 999px; margin-bottom: 16px; outline: none; }
     .buscador:focus { border-color: #111111; }
 
     /* TARJETAS UNIFORMES (2 POR FILA) */
-    .lista-perfumes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .perfume-card { background-color: var(--bg-card); border: 1px solid var(--border-light); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; gap: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
-    .perfume-img-wrap { width: 100%; height: 112px; border-radius: 8px; background-color: #FFFFFF; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; cursor: pointer; }
-    .perfume-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .lista-perfumes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+    .perfume-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .perfume-img-wrap,
+    .decant-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .perfume-img,
+    .decant-img {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      object-fit: contain;
+      display: block;
+    }
     .perfume-info { width: 100%; min-width: 0; }
-    .perfume-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #8A6B2F; background-color: #F7F2E7; border: 1px solid #E6D7B8; padding: 3px 10px; border-radius: 999px; margin-bottom: 5px; }
-    .perfume-info h3 { font-size: 0.92rem; font-weight: 700; color: #111111; margin-bottom: 3px; line-height: 1.25; cursor: pointer; }
+    .perfume-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #8A6B2F; background-color: #F7F2E7; border: 1px solid #E6D7B8; padding: 3px 9px; border-radius: 999px; margin-bottom: 5px; }
+    .perfume-info h3 { font-size: 0.88rem; font-weight: 700; color: #111111; margin-bottom: 3px; line-height: 1.25; cursor: pointer; word-wrap: break-word; }
     .perfume-info h3:hover { text-decoration: underline; }
-    .perfume-info .detalle { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 6px; }
-    .perfume-info .precio { font-size: 1rem; font-weight: 800; color: #111111; }
-    .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 10px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; width: 100%; transition: 0.15s; }
+    .perfume-info .detalle { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; }
+    .perfume-info .precio { font-size: 0.92rem; font-weight: 800; color: #111111; }
+    .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 9px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; width: 100%; transition: 0.15s; }
     .btn-agregar:hover { background-color: #27272A; }
     .btn-agregar:active { background-color: var(--gold); border-color: var(--gold); color: #050505; }
 
     /* PAGINACIÓN */
-    .paginacion { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-    .btn-pagina { background-color: #FFFFFF; color: #111111; border: 1px solid #D4D4D8; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .paginacion { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-pagina { background-color: #FFFFFF; color: #111111; border: 1px solid #D4D4D8; padding: 8px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
     .btn-pagina:hover:not(:disabled) { border-color: #111111; }
     .btn-pagina.activa { background-color: #111111; color: var(--gold-light); border-color: #111111; }
     .btn-pagina:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* APARTADO DE DECANTS (3 ML, 5 ML, 10 ML) */
-    .seccion-decants { max-width: 640px; margin: 34px auto 0; padding: 0 16px; }
-    .decants-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .decant-card { background-color: var(--bg-card); border: 1px solid var(--border-light); border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; justify-content: space-between; }
-    .decant-img-wrap { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; cursor: pointer; }
-    .decant-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-    .decant-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; line-height: 1.25; cursor: pointer; }
+    /* APARTADO DE DECANTS */
+    .seccion-decants { max-width: 640px; margin: 32px auto 0; padding: 0 12px; }
+    .decants-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .decant-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      min-width: 0;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .decant-card h3 { font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; line-height: 1.25; cursor: pointer; }
     .decant-card h3:hover { text-decoration: underline; }
     .decant-tamanos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 8px; }
-    .btn-tamano { padding: 6px 4px; font-size: 0.72rem; font-weight: 700; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: #111111; border-radius: 999px; cursor: pointer; }
+    .btn-tamano { padding: 6px 3px; font-size: 0.7rem; font-weight: 700; border: 1px solid #D4D4D8; background-color: #FFFFFF; color: #111111; border-radius: 999px; cursor: pointer; }
     .btn-tamano.activo { background-color: #111111; color: var(--gold-light); border-color: #111111; }
-    .decant-precio { font-size: 0.96rem; font-weight: 800; color: #111111; margin-bottom: 8px; }
+    .decant-precio { font-size: 0.94rem; font-weight: 800; color: #111111; margin-bottom: 8px; }
 
     /* MODAL / FICHA AMPLIADA */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 5, 5, 0.74); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 250; }
     .modal-backdrop.abierto { display: flex; }
-    .modal-ficha { background: var(--bg-card); color: var(--text-main); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; border-radius: 14px; border: 1px solid var(--border-light); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); padding: 18px; position: relative; }
-    .modal-cerrar { position: sticky; top: 0; float: right; background: #111111; color: #FFFFFF; border: none; width: 34px; height: 34px; border-radius: 999px; font-weight: 700; cursor: pointer; z-index: 2; }
-    .ficha-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; clear: both; }
-    .ficha-img-box { background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; height: 250px; display: flex; align-items: center; justify-content: center; }
-    .ficha-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .modal-ficha {
+      background: var(--bg-card);
+      color: var(--text-main);
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 16px;
+      position: relative;
+    }
+    .modal-ficha-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .modal-cerrar { background: #111111; color: #FFFFFF; border: none; width: 34px; height: 34px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .ficha-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: start; }
+    .ficha-img-box {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+    .ficha-img-box img {
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      object-fit: contain;
+      display: block;
+    }
     .ficha-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .ficha-chip { font-size: 0.72rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: #F4F1EA; border: 1px solid #E4DFD3; color: #111111; }
-    .ficha-precio { font-size: 1.35rem; font-weight: 800; margin: 8px 0 12px; }
+    .ficha-precio { font-size: 1.25rem; font-weight: 800; margin: 8px 0 12px; }
     .ficha-acciones { display: grid; gap: 8px; margin-bottom: 14px; }
-    .btn-wa-ficha { background: var(--whatsapp); color: #FFFFFF; border: none; padding: 11px 16px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; cursor: pointer; }
+    .btn-wa-ficha { background: var(--whatsapp); color: #FFFFFF; border: none; padding: 11px 16px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; }
     .btn-wa-ficha:hover { background: var(--whatsapp-hover); }
     .ficha-bloque { border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 12px; }
     .ficha-bloque.ficha-notas-box {
@@ -271,33 +286,33 @@
       margin-top: 14px;
     }
     .ficha-bloque h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; color: #8A6B2F; }
-    .nota-fila { display: flex; gap: 8px; align-items: baseline; font-size: 0.86rem; margin-bottom: 6px; }
+    .nota-fila { display: flex; gap: 8px; align-items: baseline; font-size: 0.85rem; margin-bottom: 6px; }
     .nota-fila:last-child { margin-bottom: 0; }
     .nota-fila strong { min-width: 68px; color: #111111; }
 
-    /* MODAL / PANEL DE CARRITO */
-    .modal-carrito { background: #111111; color: #FFFFFF; width: 100%; max-width: 480px; border-radius: 16px; border: 2px solid var(--gold); padding: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
-    .carrito-items { max-height: 220px; overflow-y: auto; margin: 12px 0; font-size: 0.86rem; }
+    /* MODAL / CARRITO */
+    .modal-carrito { background: #111111; color: #FFFFFF; width: 100%; max-width: 460px; border-radius: 16px; border: 2px solid var(--gold); padding: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
+    .sidebar-close { background: #27272A; color: #FFFFFF; border: none; width: 30px; height: 30px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .carrito-items { max-height: 220px; overflow-y: auto; margin: 12px 0; font-size: 0.85rem; }
     .item-fila { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #27272A; }
     .btn-quitar { background: #DC2626; color: white; border: none; border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 600; cursor: pointer; margin-left: 8px; }
-    .carrito-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
-    .total-texto { font-size: 1rem; font-weight: 700; }
+    .carrito-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+    .total-texto { font-size: 0.96rem; font-weight: 700; }
     .total-texto span { color: var(--gold-light); }
-    .btn-whatsapp { background-color: var(--whatsapp); color: #FFFFFF; border: none; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
+    .btn-whatsapp { background-color: var(--whatsapp); color: #FFFFFF; border: none; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
     .btn-whatsapp:hover:not(:disabled) { background-color: var(--whatsapp-hover); }
     .btn-whatsapp:disabled { background-color: #27272A; color: #71717A; cursor: not-allowed; }
 
-    footer { text-align: center; padding: 32px 16px 12px; color: var(--text-muted); font-size: 0.82rem; }
+    footer { text-align: center; padding: 32px 12px 12px; color: var(--text-muted); font-size: 0.8rem; }
     footer a { color: #111111; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold); }
 
     @media (max-width: 560px) {
       .ficha-grid { grid-template-columns: 1fr; }
-      .ficha-img-box { height: 210px; }
+      .ficha-img-box { height: 190px; }
     }
 
     @media (max-width: 480px) {
       .filtros-extra { grid-template-columns: 1fr; }
-      .decants-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -305,17 +320,9 @@
 
   <div class="top-bar">Los precios más bajos de todo México • Envíos desde $180 MXN</div>
 
-  <!-- PESTAÑA LATERAL IZQUIERDA (MÓVIL) / BARRA FIJA (ESCRITORIO) -->
-  <button type="button" class="menu-tab-btn" onclick="abrirMenuLateral()" aria-label="Abrir menú">
-    <span>Menú</span>
-    <span id="badge-carrito" class="menu-badge">0</span>
-  </button>
-
-  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="cerrarMenuLateral()"></div>
   <aside id="sidebar-nav" class="sidebar-nav" aria-label="Navegación">
     <div class="sidebar-head">
       <span class="sidebar-title">ESSENZA</span>
-      <button type="button" class="sidebar-close" onclick="cerrarMenuLateral()" aria-label="Cerrar menú">✕</button>
     </div>
     <button type="button" class="sidebar-link" onclick="irSeccion('catalogo')">
       <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -384,14 +391,12 @@
       <span>Toca la foto para ver ficha</span>
     </div>
 
-    <!-- BOTONES PRINCIPALES -->
     <div class="filtros-principales">
       <button class="btn-filtro activo" id="btn-cat-todos" onclick="seleccionarPrincipal('todos')">Todos</button>
       <button class="btn-filtro" id="btn-cat-perfumes" onclick="seleccionarPrincipal('perfumes')">Perfumes</button>
       <button class="btn-filtro" id="btn-cat-tester" onclick="seleccionarPrincipal('tester')">Tester</button>
     </div>
 
-    <!-- SUBCATEGORÍAS DE PERFUMES -->
     <div class="subfiltros-perfumes" id="subfiltros-perfumes">
       <button class="btn-subfiltro activo" id="btn-sub-todos" onclick="seleccionarSubcategoria('todos')">Todos</button>
       <button class="btn-subfiltro" id="btn-sub-disenador" onclick="seleccionarSubcategoria('disenador')">Diseñador</button>
@@ -399,7 +404,6 @@
       <button class="btn-subfiltro" id="btn-sub-nicho" onclick="seleccionarSubcategoria('nicho')">Nicho</button>
     </div>
 
-    <!-- PREFERENCIA DE AROMA Y PRESUPUESTO -->
     <div class="filtros-extra">
       <select id="filtro-aroma" class="campo-extra" onchange="aplicarFiltros()">
         <option value="todos">Aroma: Todos</option>
@@ -426,7 +430,6 @@
     <div id="paginacion-perfumes" class="paginacion"></div>
   </main>
 
-  <!-- APARTADO DE DECANTS -->
   <section id="decants" class="seccion-decants">
     <div class="catalogo-header">
       <h2>Decants</h2>
@@ -435,15 +438,15 @@
     <div id="lista-decants" class="decants-grid"></div>
   </section>
 
-  <!-- MODAL / FICHA AMPLIADA -->
   <div id="modal-ficha" class="modal-backdrop" onclick="cerrarModalFondo(event, 'modal-ficha')">
     <div class="modal-ficha" role="dialog" aria-modal="true">
-      <button type="button" class="modal-cerrar" onclick="cerrarFicha()" aria-label="Cerrar">✕</button>
+      <div class="modal-ficha-top">
+        <button type="button" class="modal-cerrar" onclick="cerrarFicha()" aria-label="Cerrar">✕</button>
+      </div>
       <div id="modal-ficha-contenido"></div>
     </div>
   </div>
 
-  <!-- MODAL / CARRITO -->
   <div id="modal-carrito" class="modal-backdrop" onclick="cerrarModalFondo(event, 'modal-carrito')">
     <div class="modal-carrito" role="dialog" aria-modal="true">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -468,7 +471,6 @@
     const TOP_COTIZADOS_IDS = [4, 3, 2, 1, 24, 25, 26, 29, 27, 12, 14, 20];
 
     const perfumes = [
-      // --- DISEÑADOR ---
       { id: 1, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda / Vainilla", precio: 1850, imagen: "LeMaleEdt.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 2, nombre: "JPG Le Male Le Parfum", detalle: "125 ml • Cardamomo / Iris / Vainilla", precio: 2350, imagen: "LeMaleLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml • Coco / Haba Tonka / Amaderado", precio: 2350, imagen: "LeBeauLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
@@ -477,8 +479,6 @@
       { id: 12, nombre: "Versace Eros EDP", detalle: "100 ml • Menta / Manzana / Vainilla", precio: 0, imagen: "VersaceErosEdp100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 13, nombre: "Versace Eros Energy", detalle: "100 ml • Cítrico / Limón / Almizcle", precio: 0, imagen: "VersaceErosEnergy100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 14, nombre: "Versace Eros Flame", detalle: "100 ml • Mandarina / Pimienta / Vainilla", precio: 0, imagen: "VersaceErosFlame100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-
-      // --- ÁRABES ---
       { id: 5, nombre: "Armaf Odyssey Bahamas", detalle: "100 ml • Frutal / Tropical / Fresco", precio: 0, imagen: "OdysseyBahamas.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 6, nombre: "Armaf Odyssey Mega", detalle: "100 ml • Cítrico / Aromático / Fresco", precio: 0, imagen: "OdysseyMega.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 7, nombre: "Armaf Odyssey Go Mango", detalle: "100 ml • Mango / Dulce / Tropical", precio: 0, imagen: "OdysseyGoMango.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
@@ -493,8 +493,6 @@
       { id: 20, nombre: "Rasasi Hawas Ice", detalle: "100 ml • Fresco / Frutal / Acuático", precio: 0, imagen: "HawasIce.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 21, nombre: "Rasasi Hawas For Him", detalle: "100 ml • Acuático / Dulce / Frutal", precio: 0, imagen: "HawasForMen.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 22, nombre: "Rasasi Hawas Malibu", detalle: "100 ml • Tropical / Fresco / Cítrico", precio: 0, imagen: "HawasMalibu.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-
-      // --- NUEVOS DISEÑADOR ---
       { id: 23, nombre: "Valentino Born in Roma Purple Melancholia", detalle: "100 ml • Dulce / Floral / Amaderado", precio: 0, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 24, nombre: "Valentino Born in Roma Intense", detalle: "100 ml • Vainilla / Lavanda / Vetiver", precio: 0, imagen: "ValentinoIntense.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 25, nombre: "Valentino Born in Roma Coral Fantasy", detalle: "100 ml • Frutal / Dulce / Tabaco", precio: 0, imagen: "ValentinoCoralFantasy.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
@@ -502,8 +500,6 @@
       { id: 27, nombre: "Armani Stronger With You Absolutely", detalle: "100 ml • Dulce / Vainilla / Amaderado", precio: 0, imagen: "StrongerWithYouAbsolutely.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 28, nombre: "Armani Stronger With You Parfum", detalle: "100 ml • Especiado / Vainilla / Cuero", precio: 0, imagen: "StrongerWithYouParfum.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 29, nombre: "Armani Stronger With You Intensely", detalle: "100 ml • Dulce / Caramelo / Vainilla", precio: 0, imagen: "StrongerWithYouIntensly.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-
-      // --- NUEVOS ÁRABES ---
       { id: 30, nombre: "Lattafa Yara EDP", detalle: "100 ml • Dulce / Floral / Vainilla", precio: 0, imagen: "YaraEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 31, nombre: "Bharara Double Bleu", detalle: "100 ml • Fresco / Cítrico / Amaderado", precio: 0, imagen: "BhararaDobleBleu.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 32, nombre: "Bharara King (Rey de Reyes)", detalle: "100 ml • Frutal / Dulce / Vainilla", precio: 0, imagen: "BhararaReyDeReyes.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
@@ -563,24 +559,17 @@
     let seleccionDecant = {};
     let carrito = [];
 
-    function abrirMenuLateral() {
-      document.getElementById("sidebar-nav").classList.add("abierto");
-      document.getElementById("sidebar-backdrop").classList.add("abierto");
-    }
-
-    function cerrarMenuLateral() {
-      document.getElementById("sidebar-nav").classList.remove("abierto");
-      document.getElementById("sidebar-backdrop").classList.remove("abierto");
+    function formatearPrecio(precio) {
+      if (!precio || precio <= 0) return "Consultar precio";
+      return "$" + precio.toLocaleString("es-MX") + " MXN";
     }
 
     function irSeccion(id) {
-      cerrarMenuLateral();
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
 
     function abrirCarritoModal() {
-      cerrarMenuLateral();
       document.getElementById("modal-carrito").classList.add("abierto");
     }
 
@@ -727,7 +716,7 @@
         const titulo = crearElemento("h3", "", p.nombre);
         titulo.onclick = function() { abrirFicha(p.id, "botella"); };
         const detalle = crearElemento("div", "detalle", p.detalle);
-        const precio = crearElemento("div", "precio", "$" + p.precio.toLocaleString("es-MX") + " MXN");
+        const precio = crearElemento("div", "precio", formatearPrecio(p.precio));
 
         info.appendChild(tag);
         info.appendChild(titulo);
@@ -794,7 +783,7 @@
           topWrap.appendChild(tamanosWrap);
 
           const bottomWrap = crearElemento("div");
-          const precioEl = crearElemento("div", "decant-precio", "$" + precioActual.toLocaleString("es-MX") + " MXN");
+          const precioEl = crearElemento("div", "decant-precio", formatearPrecio(precioActual));
           const btnAdd = crearElemento("button", "btn-agregar", "+ Agregar");
           btnAdd.onclick = function() { agregarDecantAlCarrito(p.id, mlActual, precioActual); };
 
@@ -858,9 +847,9 @@
               '<span class="ficha-chip">' + genero + '</span>' +
               '<span class="ficha-chip">' + (esDecant ? "Decant " + ml + " ml" : "Botella") + '</span>' +
             '</div>' +
-            '<h3 style="font-size:1.2rem;margin-bottom:4px;">' + p.nombre + '</h3>' +
-            '<div style="font-size:0.82rem;color:var(--text-muted);">' + p.detalle + '</div>' +
-            '<div class="ficha-precio">$' + precioMostrar.toLocaleString("es-MX") + ' MXN</div>' +
+            '<h3 style="font-size:1.15rem;margin-bottom:4px;">' + p.nombre + '</h3>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">' + p.detalle + '</div>' +
+            '<div class="ficha-precio">' + formatearPrecio(precioMostrar) + '</div>' +
             '<div class="ficha-acciones">' +
               '<button type="button" class="btn-agregar" onclick="' + accionAgregar + ';cerrarFicha();">+ Agregar al carrito</button>' +
               '<button type="button" class="btn-wa-ficha" onclick="preguntarPerfumeWhatsApp(\'' + nombreEsc + '\',\'' + marcaEsc + '\')">Preguntar por WhatsApp</button>' +
@@ -875,7 +864,7 @@
         '</div>' +
         '<div class="ficha-bloque">' +
           '<h4>Cuándo usarlo</h4>' +
-          '<p style="font-size:0.88rem;line-height:1.5;color:var(--text-muted);">' + uso + '</p>' +
+          '<p style="font-size:0.86rem;line-height:1.5;color:var(--text-muted);">' + uso + '</p>' +
         '</div>';
 
       document.getElementById("modal-ficha").classList.add("abierto");
@@ -895,7 +884,6 @@
       if (e.key === "Escape") {
         cerrarFicha();
         cerrarCarritoModal();
-        cerrarMenuLateral();
       }
     });
 
@@ -937,7 +925,6 @@
       const contenedorItems = document.getElementById("carrito-items");
       const totalEl = document.getElementById("total");
       const btnWhatsapp = document.getElementById("btn-whatsapp");
-      const badge = document.getElementById("badge-carrito");
       const badgeMenu = document.getElementById("badge-carrito-menu");
 
       contenedorItems.innerHTML = "";
@@ -950,7 +937,8 @@
         cantidadTotal += item.cantidad;
 
         const fila = crearElemento("div", "item-fila");
-        const texto = crearElemento("span", "", item.cantidad + "x " + item.nombre + " ($" + subtotal.toLocaleString("es-MX") + ")");
+        const precioLabel = item.precio > 0 ? " ($" + subtotal.toLocaleString("es-MX") + ")" : " (Consultar)";
+        const texto = crearElemento("span", "", item.cantidad + "x " + item.nombre + precioLabel);
         const btnQuitar = crearElemento("button", "btn-quitar", "Quitar");
         btnQuitar.onclick = function() { quitarDelCarrito(item.clave); };
 
@@ -967,7 +955,6 @@
       }
 
       totalEl.textContent = total.toLocaleString("es-MX");
-      badge.textContent = String(cantidadTotal);
       badgeMenu.textContent = String(cantidadTotal);
       btnWhatsapp.disabled = carrito.length === 0;
     }
@@ -979,7 +966,8 @@
       carrito.forEach(function(item) {
         const subtotal = item.precio * item.cantidad;
         total += subtotal;
-        mensaje += "• " + item.cantidad + "x " + item.nombre + " - $" + subtotal.toLocaleString("es-MX") + " MXN\n";
+        const lineaPrecio = item.precio > 0 ? " - $" + subtotal.toLocaleString("es-MX") + " MXN" : " - Consultar precio";
+        mensaje += "• " + item.cantidad + "x " + item.nombre + lineaPrecio + "\n";
       });
       mensaje += "\n*Total estimado: $" + total.toLocaleString("es-MX") + " MXN*\n";
       mensaje += "¿Me confirmas disponibilidad y método de entrega?";
