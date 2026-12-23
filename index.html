@@ -326,20 +326,20 @@
 </head>
 <body>
 
-  <div class="top-bar">Mayoreo desde 2 botellas (-$100 c/u) • Envíos desde $180 MXN</div>
+  <div class="top-bar">Los precios más bajos de todo México • Envíos desde $180 MXN</div>
 
   <header class="hero">
     <div class="hero-contenido">
       <img src="Essenza%20Logo.jpeg" alt="ESSENZA Luxury Perfume" class="logo-img" />
-      <p class="hero-desc">Alta perfumería 100% original con <strong>los precios más bajos de todo México</strong>. Llévate <strong>2 botellas o más</strong> y obtén precio de mayoreo automático (-$100 MXN por botella).</p>
+      <p class="hero-desc">Alta perfumería 100% original con <strong>los precios más bajos de todo México</strong>. Llévate <strong>dos piezas o más</strong> y obtendrás nuestro precio mayoreo.</p>
       <div class="hero-acciones">
         <a href="#catalogo" class="btn-primario">Explorar Catálogo</a>
         <a href="https://instagram.com/_essenza_mty" target="_blank" class="btn-secundario">Instagram @_essenza_mty</a>
       </div>
       <div class="pilares">
         <div class="pilar">
-          <div class="pilar-titulo">Mayoreo 2+ Pzas</div>
-          <div class="pilar-texto">-$100 MXN en cada botella</div>
+          <div class="pilar-titulo">Precio Mayoreo</div>
+          <div class="pilar-texto">Al llevar 2 piezas o más</div>
         </div>
         <div class="pilar">
           <div class="pilar-titulo">Envíos Nacionales</div>
@@ -484,7 +484,7 @@
         <h3 style="font-size:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold-light);">Tu Carrito</h3>
         <button type="button" class="sidebar-close" onclick="cerrarCarritoModal()" aria-label="Cerrar carrito">✕</button>
       </div>
-      <div id="mayoreo-banner" class="mayoreo-banner">Agrega 2 botellas o más para activar precio mayoreo (-$100 c/u)</div>
+      <div id="mayoreo-banner" class="mayoreo-banner">Agrega 2 piezas o más para obtener precio mayoreo</div>
       <div id="carrito-items" class="carrito-items"></div>
       <div class="carrito-footer">
         <div class="total-texto">Total: $<span id="total">0</span> MXN</div>
@@ -502,8 +502,6 @@
     const PERFUMES_POR_PAGINA = 12;
     const TOP_COTIZADOS_IDS = [4, 3, 2, 1, 24, 25, 26, 29, 27, 12, 14, 20];
 
-    // Precios menudeo = Costo catálogo + $200 (árabes) / + $290 (diseñador).
-    // Mayoreo (2+ botellas en carrito) resta $100 por botella automáticamente.
     const perfumes = [
       { id: 1, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda / Vainilla", precio: 0, imagen: "LeMaleEdt.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 2, nombre: "JPG Le Male Le Parfum", detalle: "125 ml • Cardamomo / Iris / Vainilla", precio: 0, imagen: "LeMaleLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
@@ -533,7 +531,7 @@
       { id: 26, nombre: "Valentino Born in Roma EDT", detalle: "100 ml • Fresco / Mineral / Amaderado", precio: 2780, imagen: "ValentinoEdt.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 27, nombre: "Armani Stronger With You Absolutely", detalle: "100 ml • Dulce / Vainilla / Amaderado", precio: 2070, imagen: "StrongerWithYouAbsolutely.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 28, nombre: "Armani Stronger With You Parfum", detalle: "100 ml • Especiado / Vainilla / Cuero", precio: 2430, imagen: "StrongerWithYouParfum.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 29, nombre: "Armani Stronger With You Intensely", detalle: "100 ml • Dulce / Caramelo / Vainilla", precio: 2575, imagen: "StrongerWithYouIntensly.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 29, nombre: "Armani Stronger With You Intensely", detalle: "100 ml • Dulce / Caramelo / Vainilla", precio: 0, imagen: "StrongerWithYouIntensly.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 30, nombre: "Lattafa Yara EDP", detalle: "100 ml • Dulce / Floral / Vainilla", precio: 640, imagen: "YaraEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 31, nombre: "Bharara Double Bleu", detalle: "100 ml • Fresco / Cítrico / Amaderado", precio: 1090, imagen: "BhararaDobleBleu.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 32, nombre: "Bharara King (Rey de Reyes)", detalle: "100 ml • Frutal / Dulce / Vainilla", precio: 1155, imagen: "BhararaReyDeReyes.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
@@ -783,7 +781,7 @@
 
         if (p.precio > 0) {
           const mayoreo = obtenerPrecioMayoreo(p.precio);
-          const hint = crearElemento("div", "precio-mayoreo-hint", "2+ pzas: $" + mayoreo.toLocaleString("es-MX") + " c/u");
+          const hint = crearElemento("div", "precio-mayoreo-hint", "Mayoreo: $" + mayoreo.toLocaleString("es-MX") + " c/u");
           info.appendChild(hint);
         }
 
@@ -886,7 +884,7 @@
       const ml = seleccionDecant[id] || 3;
       const precioMostrar = esDecant ? (obtenerPreciosDecant(id)[ml] || 0) : p.precio;
       const mayoreoHtml = (!esDecant && p.precio > 0)
-        ? '<div class="precio-mayoreo-hint" style="font-size:0.82rem;">Mayoreo (2+ botellas): $' + obtenerPrecioMayoreo(p.precio).toLocaleString("es-MX") + ' MXN c/u</div>'
+        ? '<div class="precio-mayoreo-hint" style="font-size:0.82rem;">Mayoreo (2+ piezas): $' + obtenerPrecioMayoreo(p.precio).toLocaleString("es-MX") + ' MXN c/u</div>'
         : '';
 
       const partesDetalle = p.detalle.split("•");
@@ -1016,13 +1014,13 @@
 
       if (esMayoreo) {
         bannerMayoreo.className = "mayoreo-banner activo";
-        bannerMayoreo.textContent = "✓ Precio mayoreo activado (-$100 MXN en cada botella)";
+        bannerMayoreo.textContent = "✓ Precio mayoreo activado";
       } else if (totalBotellas === 1) {
         bannerMayoreo.className = "mayoreo-banner";
-        bannerMayoreo.textContent = "Agrega 1 botella más para activar precio mayoreo (-$100 c/u)";
+        bannerMayoreo.textContent = "Agrega 1 pieza más para obtener precio mayoreo";
       } else {
         bannerMayoreo.className = "mayoreo-banner";
-        bannerMayoreo.textContent = "Agrega 2 botellas o más para activar precio mayoreo (-$100 c/u)";
+        bannerMayoreo.textContent = "Agrega 2 piezas o más para obtener precio mayoreo";
       }
 
       contenedorItems.innerHTML = "";
@@ -1076,7 +1074,7 @@
       });
 
       if (esMayoreo) {
-        mensaje += "\n*Tarifa aplicada: Precio Mayoreo (2+ botellas, -$100 MXN c/u)*";
+        mensaje += "\n*Tarifa aplicada: Precio Mayoreo (2+ piezas)*";
       }
       mensaje += "\n*Total estimado: $" + total.toLocaleString("es-MX") + " MXN*\n";
       mensaje += "¿Me confirmas disponibilidad y método de entrega?";
