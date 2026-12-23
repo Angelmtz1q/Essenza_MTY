@@ -122,10 +122,12 @@
     .perfume-info h3:hover { text-decoration: underline; }
     .perfume-info .detalle { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; }
     .perfume-info .precio { font-size: 0.92rem; font-weight: 800; color: #111111; }
+    .perfume-info .precio.agotado-txt { color: #DC2626; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 0.5px; }
     .precio-mayoreo-hint { font-size: 0.69rem; font-weight: 700; color: #15803D; margin-top: 2px; }
     .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 9px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; width: 100%; transition: 0.15s; }
-    .btn-agregar:hover { background-color: #27272A; }
-    .btn-agregar:active { background-color: var(--gold); border-color: var(--gold); color: #050505; }
+    .btn-agregar:hover:not(:disabled) { background-color: #27272A; }
+    .btn-agregar:active:not(:disabled) { background-color: var(--gold); border-color: var(--gold); color: #050505; }
+    .btn-agregar:disabled { background-color: #E4E4E7; border-color: #D4D4D8; color: #71717A; cursor: not-allowed; }
 
     /* PAGINACIÓN */
     .paginacion { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
@@ -266,6 +268,7 @@
     .ficha-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .ficha-chip { font-size: 0.72rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: #F4F1EA; border: 1px solid #E4DFD3; color: #111111; }
     .ficha-precio { font-size: 1.25rem; font-weight: 800; margin: 8px 0 4px; }
+    .ficha-precio.agotado-txt { color: #DC2626; text-transform: uppercase; font-size: 1.05rem; }
     .ficha-acciones { display: grid; gap: 8px; margin-bottom: 14px; margin-top: 10px; }
     .btn-wa-ficha { background: var(--whatsapp); color: #FFFFFF; border: none; padding: 11px 16px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; }
     .btn-wa-ficha:hover { background: var(--whatsapp-hover); }
@@ -502,21 +505,23 @@
     const PERFUMES_POR_PAGINA = 12;
     const TOP_COTIZADOS_IDS = [4, 3, 2, 1, 24, 25, 26, 29, 27, 12, 14, 20];
 
+    // Precios menudeo = Costo + $200 (árabe) / + $290 (diseñador)
+    // Precios mayoreo = Costo + $100 (árabe) / + $190 (diseñador)
     const perfumes = [
-      { id: 1, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda / Vainilla", precio: 0, imagen: "LeMaleEdt.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 2, nombre: "JPG Le Male Le Parfum", detalle: "125 ml • Cardamomo / Iris / Vainilla", precio: 0, imagen: "LeMaleLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml • Coco / Haba Tonka / Amaderado", precio: 2640, imagen: "LeBeauLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 4, nombre: "JPG Le Male Elixir", detalle: "125 ml • Miel / Tabaco / Vainilla", precio: 2695, imagen: "LeMaleElixir.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 11, nombre: "Versace Dylan Blue", detalle: "100 ml • Cítrico / Acuático / Amaderado", precio: 1750, imagen: "VersaceDylanBlue100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 12, nombre: "Versace Eros EDP", detalle: "100 ml • Menta / Manzana / Vainilla", precio: 1790, imagen: "VersaceErosEdp100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 13, nombre: "Versace Eros Energy", detalle: "100 ml • Cítrico / Limón / Almizcle", precio: 1660, imagen: "VersaceErosEnergy100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 14, nombre: "Versace Eros Flame", detalle: "100 ml • Mandarina / Pimienta / Vainilla", precio: 1810, imagen: "VersaceErosFlame100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 5, nombre: "Armaf Odyssey Bahamas", detalle: "100 ml • Frutal / Tropical / Fresco", precio: 0, imagen: "OdysseyBahamas.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 6, nombre: "Armaf Odyssey Mega", detalle: "100 ml • Cítrico / Aromático / Fresco", precio: 0, imagen: "OdysseyMega.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 7, nombre: "Armaf Odyssey Go Mango", detalle: "100 ml • Mango / Dulce / Tropical", precio: 0, imagen: "OdysseyGoMango.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 8, nombre: "Armaf Odyssey Artisto", detalle: "100 ml • Especiado / Dulce / Amaderado", precio: 0, imagen: "OdysseyArtisto.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 9, nombre: "Armaf Odyssey Mandarin Sky Elixir", detalle: "100 ml • Mandarina / Caramelo / Ámbar", precio: 0, imagen: "MandarinSkyElixir.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 10, nombre: "Armaf Odyssey Mandarin Sky", detalle: "100 ml • Mandarina / Caramelo / Dulce", precio: 0, imagen: "MandarinSky.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 1, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda / Vainilla", precio: 2030, imagen: "LeMaleEdt.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 2, nombre: "JPG Le Male Le Parfum", detalle: "125 ml • Cardamomo / Iris / Vainilla", precio: 2165, imagen: "LeMaleLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml • Coco / Haba Tonka / Amaderado", precio: 2460, imagen: "LeBeauLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 4, nombre: "JPG Le Male Elixir", detalle: "125 ml • Miel / Tabaco / Vainilla", precio: 2515, imagen: "LeMaleElixir.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 11, nombre: "Versace Dylan Blue", detalle: "100 ml • Cítrico / Acuático / Amaderado", precio: 1570, imagen: "VersaceDylanBlue100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 12, nombre: "Versace Eros EDP", detalle: "100 ml • Menta / Manzana / Vainilla", precio: 1610, imagen: "VersaceErosEdp100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 13, nombre: "Versace Eros Energy", detalle: "100 ml • Cítrico / Limón / Almizcle", precio: 1480, imagen: "VersaceErosEnergy100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 14, nombre: "Versace Eros Flame", detalle: "100 ml • Mandarina / Pimienta / Vainilla", precio: 1630, imagen: "VersaceErosFlame100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 5, nombre: "Armaf Odyssey Bahamas", detalle: "100 ml • Frutal / Tropical / Fresco", precio: 805, imagen: "OdysseyBahamas.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 6, nombre: "Armaf Odyssey Mega", detalle: "100 ml • Cítrico / Aromático / Fresco", precio: 775, imagen: "OdysseyMega.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 7, nombre: "Armaf Odyssey Go Mango", detalle: "100 ml • Mango / Dulce / Tropical", precio: 790, imagen: "OdysseyGoMango.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 8, nombre: "Armaf Odyssey Artisto", detalle: "100 ml • Especiado / Dulce / Amaderado", precio: 0, agotado: true, imagen: "OdysseyArtisto.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 9, nombre: "Armaf Odyssey Mandarin Sky Elixir", detalle: "100 ml • Mandarina / Caramelo / Ámbar", precio: 815, imagen: "MandarinSkyElixir.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 10, nombre: "Armaf Odyssey Mandarin Sky", detalle: "100 ml • Mandarina / Caramelo / Dulce", precio: 710, imagen: "MandarinSky.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 15, nombre: "Rasasi Hawas Terra", detalle: "100 ml • Terroso / Amaderado / Especiado", precio: 1060, imagen: "HawasTerra.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 16, nombre: "Rasasi Hawas Luceo", detalle: "100 ml • Fresco / Cítrico / Aromático", precio: 1060, imagen: "HawasLuceo.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 17, nombre: "Rasasi Hawas Thunder", detalle: "100 ml • Intenso / Especiado / Amaderado", precio: 955, imagen: "HawasThunder.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
@@ -525,28 +530,28 @@
       { id: 20, nombre: "Rasasi Hawas Ice", detalle: "100 ml • Fresco / Frutal / Acuático", precio: 850, imagen: "HawasIce.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 21, nombre: "Rasasi Hawas For Him", detalle: "100 ml • Acuático / Dulce / Frutal", precio: 850, imagen: "HawasForMen.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 22, nombre: "Rasasi Hawas Malibu", detalle: "100 ml • Tropical / Fresco / Cítrico", precio: 850, imagen: "HawasMalibu.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 23, nombre: "Valentino Born in Roma Purple Melancholia", detalle: "100 ml • Dulce / Floral / Amaderado", precio: 2940, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 24, nombre: "Valentino Born in Roma Intense", detalle: "100 ml • Vainilla / Lavanda / Vetiver", precio: 3180, imagen: "ValentinoIntense.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 25, nombre: "Valentino Born in Roma Coral Fantasy", detalle: "100 ml • Frutal / Dulce / Tabaco", precio: 2505, imagen: "ValentinoCoralFantasy.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 26, nombre: "Valentino Born in Roma EDT", detalle: "100 ml • Fresco / Mineral / Amaderado", precio: 2780, imagen: "ValentinoEdt.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 23, nombre: "Valentino Born in Roma Purple Melancholia", detalle: "100 ml • Dulce / Floral / Amaderado", precio: 2690, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 24, nombre: "Valentino Born in Roma Intense", detalle: "100 ml • Vainilla / Lavanda / Vetiver", precio: 0, imagen: "ValentinoIntense.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 25, nombre: "Valentino Born in Roma Coral Fantasy", detalle: "100 ml • Frutal / Dulce / Tabaco", precio: 2640, imagen: "ValentinoCoralFantasy.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 26, nombre: "Valentino Born in Roma EDT", detalle: "100 ml • Fresco / Mineral / Amaderado", precio: 2240, imagen: "ValentinoEdt.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 27, nombre: "Armani Stronger With You Absolutely", detalle: "100 ml • Dulce / Vainilla / Amaderado", precio: 2070, imagen: "StrongerWithYouAbsolutely.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 28, nombre: "Armani Stronger With You Parfum", detalle: "100 ml • Especiado / Vainilla / Cuero", precio: 2430, imagen: "StrongerWithYouParfum.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 29, nombre: "Armani Stronger With You Intensely", detalle: "100 ml • Dulce / Caramelo / Vainilla", precio: 0, imagen: "StrongerWithYouIntensly.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 30, nombre: "Lattafa Yara EDP", detalle: "100 ml • Dulce / Floral / Vainilla", precio: 640, imagen: "YaraEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 29, nombre: "Armani Stronger With You Intensely", detalle: "100 ml • Dulce / Caramelo / Vainilla", precio: 2280, imagen: "StrongerWithYouIntensly.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 30, nombre: "Lattafa Yara EDP", detalle: "100 ml • Dulce / Floral / Vainilla", precio: 710, imagen: "YaraEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 31, nombre: "Bharara Double Bleu", detalle: "100 ml • Fresco / Cítrico / Amaderado", precio: 1090, imagen: "BhararaDobleBleu.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 32, nombre: "Bharara King (Rey de Reyes)", detalle: "100 ml • Frutal / Dulce / Vainilla", precio: 1155, imagen: "BhararaReyDeReyes.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 33, nombre: "Lattafa Yara Candy EDP", detalle: "100 ml • Dulce / Frutal / Caramelo", precio: 640, imagen: "YaraCandyEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 33, nombre: "Lattafa Yara Candy EDP", detalle: "100 ml • Dulce / Frutal / Caramelo", precio: 755, imagen: "YaraCandyEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 34, nombre: "Lataffa Asad EDP", detalle: "100 ml • Especiado / Vainilla / Amaderado", precio: 745, imagen: "LataffaAsadEdp.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 35, nombre: "Lattafa Yara Tous", detalle: "100 ml • Tropical / Mango / Coco", precio: 605, imagen: "YaraTous.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 36, nombre: "Lattafa Yara Elixir", detalle: "100 ml • Dulce / Intenso / Vainilla", precio: 815, imagen: "YaraElixir.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 35, nombre: "Lattafa Yara Tous", detalle: "100 ml • Tropical / Mango / Coco", precio: 710, imagen: "YaraTous.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 36, nombre: "Lattafa Yara Elixir", detalle: "100 ml • Dulce / Intenso / Vainilla", precio: 820, imagen: "YaraElixir.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 42, nombre: "212 VIP Black", detalle: "100 ml • Aromático / Especiado / Vainilla", precio: 1745, imagen: "212VipBlack100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 37, nombre: "Aether Extrait", detalle: "100 ml • Fresco / Verde / Almizclado", precio: 0, imagen: "AetherExtrait100ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 37, nombre: "Aether Extrait", detalle: "100 ml • Fresco / Verde / Almizclado", precio: 0, agotado: true, imagen: "AetherExtrait100ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 38, nombre: "Club de Nuit Milestone", detalle: "105 ml • Frutal / Marino / Almizclado", precio: 890, imagen: "ClubDeNuitMilestone105ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 39, nombre: "Club de Nuit Intense Man", detalle: "105 ml • Cítrico / Ahumado / Amaderado", precio: 860, imagen: "ClubDeNuitIntenseMan105ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 40, nombre: "Club de Nuit Iconic Blue", detalle: "105 ml • Cítrico / Aromático / Amaderado", precio: 955, imagen: "ClubDeNuitIconicBlue.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 41, nombre: "Kaaf Extrait", detalle: "100 ml • Fresco / Acuático / Lavanda", precio: 0, imagen: "KaafExtrait100ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 43, nombre: "Lattafa Khamrah", detalle: "100 ml • Canela / Dátil / Vainilla", precio: 745, imagen: "LattafaKhamrah.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 44, nombre: "Afnan 9 PM", detalle: "100 ml • Manzana / Vainilla / Ámbar", precio: 955, imagen: "Afnan9PM.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" }
+      { id: 41, nombre: "Kaaf Extrait", detalle: "100 ml • Fresco / Acuático / Lavanda", precio: 0, agotado: true, imagen: "KaafExtrait100ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 43, nombre: "Lattafa Khamrah", detalle: "100 ml • Canela / Dátil / Vainilla", precio: 770, imagen: "LattafaKhamrah.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 44, nombre: "Afnan 9 PM", detalle: "150 ml • Manzana / Vainilla / Ámbar", precio: 955, imagen: "Afnan9PM.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" }
     ];
 
     const FICHA_PERFUMES = {
@@ -591,7 +596,8 @@
     let seleccionDecant = {};
     let carrito = [];
 
-    function formatearPrecio(precio) {
+    function formatearPrecio(precio, agotado = false) {
+      if (agotado) return "Agotado";
       if (!precio || precio <= 0) return "Consultar precio";
       return "$" + precio.toLocaleString("es-MX") + " MXN";
     }
@@ -691,7 +697,7 @@
       const filtrados = perfumesOrdenados.filter(function(p) {
         const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.detalle.toLowerCase().includes(texto);
         if (!coincideTexto || !coincideAroma(p.detalle, aroma)) return false;
-        if (tienePresupuesto && !Number.isNaN(presupuestoMax) && (p.precio <= 0 || p.precio > presupuestoMax)) return false;
+        if (tienePresupuesto && !Number.isNaN(presupuestoMax) && (p.agotado || p.precio <= 0 || p.precio > presupuestoMax)) return false;
         if (filtroPrincipal === "tester") return p.tipo === "tester";
         if (filtroPrincipal === "perfumes") {
           if (p.tipo !== "perfumes") return false;
@@ -772,21 +778,24 @@
         const titulo = crearElemento("h3", "", p.nombre);
         titulo.onclick = function() { abrirFicha(p.id, "botella"); };
         const detalle = crearElemento("div", "detalle", p.detalle);
-        const precio = crearElemento("div", "precio", formatearPrecio(p.precio));
+        const precio = crearElemento("div", "precio" + (p.agotado ? " agotado-txt" : ""), formatearPrecio(p.precio, p.agotado));
 
         info.appendChild(tag);
         info.appendChild(titulo);
         info.appendChild(detalle);
         info.appendChild(precio);
 
-        if (p.precio > 0) {
+        if (!p.agotado && p.precio > 0) {
           const mayoreo = obtenerPrecioMayoreo(p.precio);
           const hint = crearElemento("div", "precio-mayoreo-hint", "Mayoreo: $" + mayoreo.toLocaleString("es-MX") + " c/u");
           info.appendChild(hint);
         }
 
-        const btn = crearElemento("button", "btn-agregar", "+ Agregar");
-        btn.onclick = function() { agregarAlCarrito(p.id); };
+        const btn = crearElemento("button", "btn-agregar", p.agotado ? "Agotado" : "+ Agregar");
+        btn.disabled = Boolean(p.agotado);
+        if (!p.agotado) {
+          btn.onclick = function() { agregarAlCarrito(p.id); };
+        }
 
         card.appendChild(imgWrap);
         card.appendChild(info);
@@ -881,9 +890,10 @@
       const marca = extra.marca || inferirMarca(p.nombre);
       const genero = extra.genero || inferirGenero(p.nombre);
       const esDecant = modo === "decant";
+      const esAgotado = !esDecant && Boolean(p.agotado);
       const ml = seleccionDecant[id] || 3;
       const precioMostrar = esDecant ? (obtenerPreciosDecant(id)[ml] || 0) : p.precio;
-      const mayoreoHtml = (!esDecant && p.precio > 0)
+      const mayoreoHtml = (!esDecant && !esAgotado && p.precio > 0)
         ? '<div class="precio-mayoreo-hint" style="font-size:0.82rem;">Mayoreo (2+ piezas): $' + obtenerPrecioMayoreo(p.precio).toLocaleString("es-MX") + ' MXN c/u</div>'
         : '';
 
@@ -897,6 +907,10 @@
       const accionAgregar = esDecant
         ? "agregarDecantAlCarrito(" + p.id + "," + ml + "," + precioMostrar + ")"
         : "agregarAlCarrito(" + p.id + ")";
+
+      const btnAgregarHtml = esAgotado
+        ? '<button type="button" class="btn-agregar" disabled>Agotado</button>'
+        : '<button type="button" class="btn-agregar" onclick="' + accionAgregar + ';cerrarFicha();">+ Agregar al carrito</button>';
 
       const nombreEsc = p.nombre.replace(/'/g, "\\'");
       const marcaEsc = marca.replace(/'/g, "\\'");
@@ -914,10 +928,10 @@
             '</div>' +
             '<h3 style="font-size:1.15rem;margin-bottom:4px;">' + p.nombre + '</h3>' +
             '<div style="font-size:0.8rem;color:var(--text-muted);">' + p.detalle + '</div>' +
-            '<div class="ficha-precio">' + formatearPrecio(precioMostrar) + '</div>' +
+            '<div class="ficha-precio' + (esAgotado ? ' agotado-txt' : '') + '">' + formatearPrecio(precioMostrar, esAgotado) + '</div>' +
             mayoreoHtml +
             '<div class="ficha-acciones">' +
-              '<button type="button" class="btn-agregar" onclick="' + accionAgregar + ';cerrarFicha();">+ Agregar al carrito</button>' +
+              btnAgregarHtml +
               '<button type="button" class="btn-wa-ficha" onclick="preguntarPerfumeWhatsApp(\'' + nombreEsc + '\',\'' + marcaEsc + '\')">Preguntar por WhatsApp</button>' +
             '</div>' +
           '</div>' +
@@ -971,7 +985,7 @@
 
     function agregarAlCarrito(id) {
       const perfume = perfumes.find(function(p) { return p.id === id; });
-      if (!perfume) return;
+      if (!perfume || perfume.agotado) return;
       const claveCarrito = "botella-" + id;
       const existente = carrito.find(function(item) { return item.clave === claveCarrito; });
       if (existente) existente.cantidad += 1;
