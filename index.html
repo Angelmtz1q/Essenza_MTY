@@ -362,7 +362,7 @@
       <div class="entregas-lista">
         <div>📍 <strong>Entregas personales (NL):</strong> Preparatoria 22 Linda Vista, Paseo La Fe y Citadel.</div>
         <div>📦 <strong>Envíos a todo México:</strong> Desde <strong>$180 MXN</strong> por paquetería asegurada.</div>
-        <div>⏳ <strong>Preventa Tester:</strong> Bajo pedido · Pago previo · Llega aprox. <strong>7–14 días</strong>.</div>
+        <div>⏳ <strong>Preventa:</strong> Sellados y testers bajo pedido · Pago previo · Llega aprox. <strong>7–14 días</strong>.</div>
       </div>
     </div>
   </section>
@@ -441,13 +441,14 @@
         <span>Perfumes</span>
       </button>
 
-      <button type="button" class="bottom-nav-item" id="nav-tester" onclick="seleccionarPrincipal('tester', true)">
+      <button type="button" class="bottom-nav-item" id="nav-preventa" onclick="seleccionarPrincipal('preventa', true)">
         <span class="bottom-nav-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 3"></path>
           </svg>
         </span>
-        <span>Tester</span>
+        <span>Preventa</span>
       </button>
 
       <button type="button" class="bottom-nav-item" id="nav-decants" onclick="irADecants()">
@@ -552,23 +553,23 @@
       { id: 43, nombre: "Lattafa Khamrah", detalle: "100 ml • Canela / Dátil / Vainilla", precio: 770, imagen: "LattafaKhamrah.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 44, nombre: "Afnan 9 PM", detalle: "150 ml • Manzana / Vainilla / Ámbar", precio: 955, imagen: "Afnan9PM.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
 
-      // PREVENTA (7–14 días · Pago previo) -> Apartado Tester
-      { id: 101, nombre: "Valentino Coral Fantasy (Preventa)", detalle: "Preventa 7–14 días • Pago previo • Frutal / Dulce", precio: 1890, imagen: "ValentinoCoralFantasy.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 102, nombre: "Valentino EDT (Preventa)", detalle: "Preventa 7–14 días • Pago previo • Fresco / Amaderado", precio: 1890, imagen: "ValentinoEdt.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 103, nombre: "Valentino Purple Melancholia (Preventa)", detalle: "Preventa 7–14 días • Pago previo • Dulce / Floral", precio: 1950, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 104, nombre: "Valentino Intense 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Vainilla", precio: 2090, imagen: "ValentinoIntense.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 105, nombre: "JPG Paradise Garden 125 ml (Preventa)", detalle: "125 ml • Preventa 7–14 días • Pago previo • Tropical", precio: 1990, imagen: "JpgParadiseGarden125mlSellado.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 106, nombre: "JPG Le Male Elixir Absolu 125 ml (Preventa)", detalle: "125 ml • Preventa 7–14 días • Pago previo • Dulce / Especiado", precio: 1490, imagen: "JpgLeMaleElixirAbsolu125mlTester.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 107, nombre: "MYSLF Le Parfum 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Amaderado / Vainilla", precio: 2390, imagen: "MyslfLeParfum100ml.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 108, nombre: "Stronger With You Intensely (Preventa)", detalle: "Preventa 7–14 días • Pago previo • Dulce / Caramelo", precio: 1690, imagen: "StrongerWithYouIntensly.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 109, nombre: "Stronger With You Parfum 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Especiado / Vainilla", precio: 1450, imagen: "StrongerWithYouParfum.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 110, nombre: "Versace Eros Energy 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Cítrico / Fresco", precio: 1390, imagen: "VersaceErosEnergy100ml.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 111, nombre: "Tom Ford Tobacco Vanille 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Especiado / Vainilla", precio: 6750, imagen: "TomFordTabacoVainille100mlSellado.jpg", tipo: "tester", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
-      { id: 112, nombre: "212 VIP Black 200 ml (Preventa)", detalle: "200 ml • Preventa 7–14 días • Pago previo • Especiado / Vainilla", precio: 1890, imagen: "212VipBlack100ml.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 113, nombre: "212 VIP Black 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Especiado / Vainilla", precio: 1150, imagen: "212VipBlack100ml.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 114, nombre: "Le Labo Santal 33 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Amaderado", precio: 5790, imagen: "Santal33Tester100ml.jpg", tipo: "tester", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
-      { id: 115, nombre: "Versace Eros Flame 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Especiado / Vainilla", precio: 1200, imagen: "VersaceErosFlame100ml.jpg", tipo: "tester", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 116, nombre: "Xerjoff Erba Pura 100 ml (Preventa)", detalle: "100 ml • Preventa 7–14 días • Pago previo • Frutal / Tropical", precio: 3190, imagen: "ErbaPuraTester100ml.jpg", tipo: "tester", subcategoria: "nicho", etiqueta: "Tester", preventa: true }
+      // PREVENTA (7–14 días · Pago previo · Sellados y Testers)
+      { id: 101, nombre: "Valentino Coral Fantasy (Preventa)", detalle: "Sellado • 7–14 días • Pago previo • Frutal / Dulce", precio: 1890, imagen: "ValentinoCoralFantasy.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 102, nombre: "Valentino EDT (Preventa)", detalle: "Sellado • 7–14 días • Pago previo • Fresco / Amaderado", precio: 1890, imagen: "ValentinoEdt.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 103, nombre: "Valentino Purple Melancholia (Preventa)", detalle: "Tester • 7–14 días • Pago previo • Dulce / Floral", precio: 1950, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 104, nombre: "Valentino Intense 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Vainilla", precio: 2090, imagen: "ValentinoIntense.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 105, nombre: "JPG Paradise Garden 125 ml (Preventa)", detalle: "125 ml • Sellado • 7–14 días • Pago previo • Tropical", precio: 1990, imagen: "JpgParadiseGarden125mlSellado.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 106, nombre: "JPG Le Male Elixir Absolu 125 ml (Preventa)", detalle: "125 ml • Tester • 7–14 días • Pago previo • Dulce / Especiado", precio: 1490, imagen: "JpgLeMaleElixirAbsolu125mlTester.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 107, nombre: "MYSLF Le Parfum 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Amaderado / Vainilla", precio: 2390, imagen: "MyslfLeParfum100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 108, nombre: "Stronger With You Intensely (Preventa)", detalle: "Sellado • 7–14 días • Pago previo • Dulce / Caramelo", precio: 1690, imagen: "StrongerWithYouIntensly.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 109, nombre: "Stronger With You Parfum 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1450, imagen: "StrongerWithYouParfum.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 110, nombre: "Versace Eros Energy 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Cítrico / Fresco", precio: 1390, imagen: "VersaceErosEnergy100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 111, nombre: "Tom Ford Tobacco Vanille 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Especiado / Vainilla", precio: 6750, imagen: "TomFordTabacoVainille100mlSellado.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true },
+      { id: 112, nombre: "212 VIP Black 200 ml (Preventa)", detalle: "200 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1890, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 113, nombre: "212 VIP Black 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1150, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 114, nombre: "Le Labo Santal 33 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Amaderado", precio: 5790, imagen: "Santal33Tester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 115, nombre: "Versace Eros Flame 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1200, imagen: "VersaceErosFlame100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 116, nombre: "Xerjoff Erba Pura 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Frutal / Tropical", precio: 3190, imagen: "ErbaPuraTester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true }
     ];
 
     const FICHA_PERFUMES = {
@@ -625,7 +626,7 @@
     }
 
     function marcarNavActivo(idActivo) {
-      ["nav-todos", "nav-perfumes", "nav-tester", "nav-decants", "nav-carrito"].forEach(function(id) {
+      ["nav-todos", "nav-perfumes", "nav-preventa", "nav-decants", "nav-carrito"].forEach(function(id) {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("activo", id === idActivo);
       });
@@ -661,7 +662,7 @@
 
       const tituloCat = document.getElementById("titulo-catalogo");
       if (tituloCat) {
-        tituloCat.textContent = cat === "perfumes" ? "Perfumes" : (cat === "tester" ? "Tester (Preventa)" : "Catálogo");
+        tituloCat.textContent = cat === "perfumes" ? "Perfumes" : (cat === "preventa" ? "Preventa (Sellados y Testers)" : "Catálogo");
       }
 
       const barraSub = document.getElementById("subfiltros-perfumes");
@@ -715,7 +716,7 @@
         const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.detalle.toLowerCase().includes(texto);
         if (!coincideTexto || !coincideAroma(p.detalle, aroma)) return false;
         if (tienePresupuesto && !Number.isNaN(presupuestoMax) && (p.agotado || p.precio <= 0 || p.precio > presupuestoMax)) return false;
-        if (filtroPrincipal === "tester") return p.tipo === "tester";
+        if (filtroPrincipal === "preventa") return p.tipo === "preventa";
         if (filtroPrincipal === "perfumes") {
           if (p.tipo !== "perfumes") return false;
           return filtroSubcategoria === "todos" ? true : p.subcategoria === filtroSubcategoria;
