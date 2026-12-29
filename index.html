@@ -569,7 +569,11 @@
       { id: 113, nombre: "212 VIP Black 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1150, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
       { id: 114, nombre: "Le Labo Santal 33 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Amaderado", precio: 5790, imagen: "Santal33Tester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
       { id: 115, nombre: "Versace Eros Flame 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1200, imagen: "VersaceErosFlame100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 116, nombre: "Xerjoff Erba Pura 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Frutal / Tropical", precio: 3190, imagen: "ErbaPuraTester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true }
+      { id: 116, nombre: "Xerjoff Erba Pura 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Frutal / Tropical", precio: 3190, imagen: "ErbaPuraTester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 117, nombre: "Parfums de Marly Althaïr 200 ml (Preventa)", detalle: "200 ml • Sellado • 7–14 días • Pago previo • Especiado / Vainilla / Amaderado", precio: 6750, imagen: "AlthairPDM200mlSellado.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true },
+      { id: 118, nombre: "Creed Millésime Impérial 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Cítrico / Marino / Amaderado", precio: 4450, imagen: "CreedMilesimeImperial100mlTester.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 119, nombre: "Xerjoff Naxos 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Dulce / Vainilla", precio: 3250, imagen: "NaxosXerjoff100mlTester.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 120, nombre: "Tom Ford Lost Cherry EDP 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Frutal / Dulce / Vainilla", precio: 7200, imagen: "TomFordLostCherryEdp100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true }
     ];
 
     const FICHA_PERFUMES = {
@@ -885,7 +889,7 @@
     }
 
     function inferirMarca(nombre) {
-      const prefijos = ["JPG", "Versace", "Armaf", "Rasasi", "Valentino", "Armani", "Lattafa", "Lataffa", "Bharara", "Aether", "Club de Nuit", "Kaaf", "Afnan", "212 VIP", "Tom Ford", "Le Labo", "Xerjoff", "MYSLF"];
+      const prefijos = ["JPG", "Versace", "Armaf", "Rasasi", "Valentino", "Armani", "Lattafa", "Lataffa", "Bharara", "Aether", "Club de Nuit", "Kaaf", "Afnan", "212 VIP", "Tom Ford", "Le Labo", "Xerjoff", "MYSLF", "Parfums de Marly", "Creed"];
       const encontrada = prefijos.find(function(pref) { return nombre.toLowerCase().startsWith(pref.toLowerCase()); });
       if (!encontrada) return "Perfumería";
       if (encontrada === "JPG") return "Jean Paul Gaultier";
@@ -896,8 +900,8 @@
 
     function inferirGenero(nombre) {
       const n = nombre.toLowerCase();
-      if (n.includes("yara") || n.includes("pink")) return "Mujer / Unisex";
-      if (n.includes("khamrah") || n.includes("santal 33") || n.includes("erba pura")) return "Unisex";
+      if (n.includes("yara") || n.includes("pink") || n.includes("lost cherry")) return "Mujer / Unisex";
+      if (n.includes("khamrah") || n.includes("santal 33") || n.includes("erba pura") || n.includes("millésime") || n.includes("naxos")) return "Unisex";
       return "Hombre";
     }
 
