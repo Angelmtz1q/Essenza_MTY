@@ -974,4 +974,189 @@
           '<div>' +
             '<div class="ficha-badges">' +
               '<span class="ficha-chip">' + marca + '</span>' +
-              '<span class="ficha-chip
+              '<span class="ficha-chip">' + p.etiqueta + '</span>' +
+              (p.preventa ? '<span class="ficha-chip chip-proximamente">PRÓXIMAMENTE • 7–14 días</span>' : '') +
+              '<span class="ficha-chip">' + genero + '</span>' +
+              '<span class="ficha-chip">' + (esDecant ? "Decant " + ml + " ml" : "Botella") + '</span>' +
+            '</div>' +
+            '<h3 style="font-size:1.15rem;margin-bottom:4px;">' + p.nombre + '</h3>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">' + p.detalle + '</div>' +
+            '<div class="ficha-precio' + (esAgotado ? ' agotado-txt' : '') + '">' + formatearPrecio(precioMostrar, esAgotado) + '</div>' +
+            mayoreoHtml +
+            '<div class="ficha-acciones">' +
+              btnAgregarHtml +
+              '<button type="button" class="btn-wa-ficha" onclick="preguntarPerfumeWhatsApp(\'' + nombreEsc + '\',\'' + marcaEsc + '\')">Preguntar por WhatsApp</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ficha-bloque ficha-notas-box">' +
+          '<h4>Notas olfativas</h4>' +
+          '<div class="nota-fila"><strong>Salida:</strong><span>' + salida + '</span></div>' +
+          '<div class="nota-fila"><strong>Corazón:</strong><span>' + corazon + '</span></div>' +
+          '<div class="nota-fila"><strong>Fondo:</strong><span>' + fondo + '</span></div>' +
+        '</div>' +
+        '<div class="ficha-bloque">' +
+          '<h4>Cuándo usarlo</h4>' +
+          '<p style="font-size:0.86rem;line-height:1.5;color:var(--text-muted);">' + uso + '</p>' +
+        '</div>';
+
+      document.getElementById("modal-ficha").classList.add("abierto");
+    }
+
+    function cerrarFicha() {
+      document.getElementById("modal-ficha").classList.remove("abierto");
+    }
+
+    function cerrarModalFondo(e, modalId) {
+      if (e.target.id === modalId) {
+        if (modalId === "modal-carrito") cerrarCarritoModal();
+        else document.getElementById(modalId).classList.remove("abierto");
+      }
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        cerrarFicha();
+        cerrarCarritoModal();
+      }
+    });
+
+    function preguntarPerfumeWhatsApp(nombre, marca) {
+      const msg = "Hola ESSENZA, me interesa " + marca + " - " + nombre + ". ¿Me das info de disponibilidad y entrega?";
+      window.open("https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function agregarDecantAlCarrito(idPerfume, ml, precio) {
+      const perfume = perfumes.find(function(p) { return p.id === idPerfume; });
+      if (!perfume) return;
+      const claveCarrito = "decant-" + idPerfume + "-" + ml;
+      const existente = carrito.find(function(item) { return item.clave === claveCarrito; });
+      if (existente) existente.cantidad += 1;
+      else carrito.push({ clave: claveCarrito, id: perfume.id, esBotella: false, preventa: false, nombre: perfume.nombre + " (Decant " + ml + " ml)", precio: precio, cantidad: 1 });
+      actualizarCarrito();
+    }
+
+    function agregarAlCarrito(id) {
+      const perfume = perfumes.find(function(p) { return p.id === id; });
+      if (!perfume || perfume.agotado) return;
+      const claveCarrito = "botella-" + id;
+      const existente = carrito.find(function(item) { return item.clave === claveCarrito; });
+      if (existente) existente.cantidad += 1;
+      else carrito.push({ clave: claveCarrito, id: perfume.id, esBotella: !perfume.preventa, preventa: Boolean(perfume.preventa), nombre: perfume.nombre, precio: perfume.precio, cantidad: 1 });
+      actualizarCarrito();
+    }
+
+    function quitarDelCarrito(clave) {
+      const index = carrito.findIndex(function(item) { return item.clave === clave; });
+      if (index !== -1) {
+        if (carrito[index].cantidad > 1) carrito[index].cantidad -= 1;
+        else carrito.splice(index, 1);
+      }
+      actualizarCarrito();
+    }
+
+    function contarBotellasCarrito() {
+      return carrito.reduce(function(acc, item) {
+        return acc + (item.esBotella ? item.cantidad : 0);
+      }, 0);
+    }
+
+    function precioUnitarioActual(item, esMayoreo) {
+      if (!item.precio || item.precio <= 0) return 0;
+      if (item.esBotella && esMayoreo) {
+        return obtenerPrecioMayoreo(item.precio);
+      }
+      return item.precio;
+    }
+
+    function actualizarCarrito() {
+      const contenedorItems = document.getElementById("carrito-items");
+      const totalEl = document.getElementById("total");
+      const btnWhatsapp = document.getElementById("btn-whatsapp");
+      const badgeMenu = document.getElementById("badge-carrito-menu");
+      const bannerMayoreo = document.getElementById("mayoreo-banner");
+
+      const totalBotellas = contarBotellasCarrito();
+      const esMayoreo = totalBotellas >= 2;
+
+      if (esMayoreo) {
+        bannerMayoreo.className = "mayoreo-banner activo";
+        bannerMayoreo.textContent = "✓ Precio mayoreo activado";
+      } else if (totalBotellas === 1) {
+        bannerMayoreo.className = "mayoreo-banner";
+        bannerMayoreo.textContent = "Agrega 1 pieza más para obtener precio mayoreo";
+      } else {
+        bannerMayoreo.className = "mayoreo-banner";
+        bannerMayoreo.textContent = "Agrega 2 piezas o más para obtener precio mayoreo";
+      }
+
+      contenedorItems.innerHTML = "";
+      let total = 0;
+      let cantidadTotal = 0;
+
+      carrito.forEach(function(item) {
+        const unitario = precioUnitarioActual(item, esMayoreo);
+        const subtotal = unitario * item.cantidad;
+        total += subtotal;
+        cantidadTotal += item.cantidad;
+
+        const fila = crearElemento("div", "item-fila");
+        const etiquetaMay = (item.esBotella && esMayoreo && item.precio > 0) ? " [Mayoreo]" : "";
+        const etiquetaPrev = item.preventa ? " [Próximamente]" : "";
+        const precioLabel = item.precio > 0 ? " ($" + subtotal.toLocaleString("es-MX") + ")" : " (Consultar)";
+        const texto = crearElemento("span", "", item.cantidad + "x " + item.nombre + etiquetaPrev + etiquetaMay + precioLabel);
+        const btnQuitar = crearElemento("button", "btn-quitar", "Quitar");
+        btnQuitar.onclick = function() { quitarDelCarrito(item.clave); };
+
+        fila.appendChild(texto);
+        fila.appendChild(btnQuitar);
+        contenedorItems.appendChild(fila);
+      });
+
+      if (carrito.length === 0) {
+        const vacio = crearElemento("p", "", "Tu carrito está vacío.");
+        vacio.style.color = "#A1A1AA";
+        vacio.style.padding = "8px 0";
+        contenedorItems.appendChild(vacio);
+      }
+
+      totalEl.textContent = total.toLocaleString("es-MX");
+      badgeMenu.textContent = String(cantidadTotal);
+      btnWhatsapp.disabled = carrito.length === 0;
+    }
+
+    function enviarWhatsApp() {
+      if (carrito.length === 0) return;
+      const totalBotellas = contarBotellasCarrito();
+      const esMayoreo = totalBotellas >= 2;
+      const tienePreventa = carrito.some(function(item) { return item.preventa; });
+      let mensaje = "Hola ESSENZA, me gustaría hacer el siguiente pedido:\n\n";
+      let total = 0;
+
+      carrito.forEach(function(item) {
+        const unitario = precioUnitarioActual(item, esMayoreo);
+        const subtotal = unitario * item.cantidad;
+        total += subtotal;
+        const tagMay = (item.esBotella && esMayoreo && item.precio > 0) ? " (Mayoreo)" : "";
+        const tagPrev = item.preventa ? " [PRÓXIMAMENTE]" : "";
+        const lineaPrecio = item.precio > 0 ? " - $" + subtotal.toLocaleString("es-MX") + " MXN" : " - Consultar precio";
+        mensaje += "• " + item.cantidad + "x " + item.nombre + tagPrev + tagMay + lineaPrecio + "\n";
+      });
+
+      if (esMayoreo) {
+        mensaje += "\n*Tarifa aplicada: Precio Mayoreo (2+ piezas)*";
+      }
+      if (tienePreventa) {
+        mensaje += "\n*Nota: Incluye artículos PRÓXIMAMENTE bajo pedido (7–14 días, pago previo)*";
+      }
+      mensaje += "\n*Total estimado: $" + total.toLocaleString("es-MX") + " MXN*\n";
+      mensaje += "¿Me confirmas disponibilidad y método de entrega?";
+      window.open("https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje), "_blank");
+    }
+
+    aplicarFiltros();
+    renderDecants();
+    actualizarCarrito();
+  </script>
+</body>
+</html>
