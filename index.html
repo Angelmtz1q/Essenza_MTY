@@ -95,6 +95,10 @@
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
+    .perfume-card.card-proximamente {
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.16);
+    }
     .perfume-img-wrap,
     .decant-img-wrap {
       position: relative;
@@ -118,6 +122,13 @@
     }
     .perfume-info { width: 100%; min-width: 0; }
     .perfume-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #8A6B2F; background-color: #F7F2E7; border: 1px solid #E6D7B8; padding: 3px 9px; border-radius: 999px; margin-bottom: 5px; }
+    .perfume-tag.tag-proximamente {
+      background-color: #111111;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      letter-spacing: 0.7px;
+      font-weight: 800;
+    }
     .perfume-info h3 { font-size: 0.88rem; font-weight: 700; color: #111111; margin-bottom: 3px; line-height: 1.25; cursor: pointer; word-wrap: break-word; }
     .perfume-info h3:hover { text-decoration: underline; }
     .perfume-info .detalle { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; }
@@ -125,7 +136,14 @@
     .perfume-info .precio.agotado-txt { color: #DC2626; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 0.5px; }
     .precio-mayoreo-hint { font-size: 0.69rem; font-weight: 700; color: #15803D; margin-top: 2px; }
     .btn-agregar { background-color: #111111; color: #FFFFFF; border: 1px solid #111111; padding: 9px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; width: 100%; transition: 0.15s; }
+    .btn-agregar.btn-proximamente {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: #050505;
+      font-weight: 800;
+    }
     .btn-agregar:hover:not(:disabled) { background-color: #27272A; }
+    .btn-agregar.btn-proximamente:hover:not(:disabled) { background-color: var(--gold-light); border-color: var(--gold-light); }
     .btn-agregar:active:not(:disabled) { background-color: var(--gold); border-color: var(--gold); color: #050505; }
     .btn-agregar:disabled { background-color: #E4E4E7; border-color: #D4D4D8; color: #71717A; cursor: not-allowed; }
 
@@ -267,6 +285,7 @@
     }
     .ficha-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .ficha-chip { font-size: 0.72rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: #F4F1EA; border: 1px solid #E4DFD3; color: #111111; }
+    .ficha-chip.chip-proximamente { background: #111111; color: var(--gold-light); border-color: var(--gold); font-weight: 800; }
     .ficha-precio { font-size: 1.25rem; font-weight: 800; margin: 8px 0 4px; }
     .ficha-precio.agotado-txt { color: #DC2626; text-transform: uppercase; font-size: 1.05rem; }
     .ficha-acciones { display: grid; gap: 8px; margin-bottom: 14px; margin-top: 10px; }
@@ -362,7 +381,7 @@
       <div class="entregas-lista">
         <div>📍 <strong>Entregas personales (NL):</strong> Preparatoria 22 Linda Vista, Paseo La Fe y Citadel.</div>
         <div>📦 <strong>Envíos a todo México:</strong> Desde <strong>$180 MXN</strong> por paquetería asegurada.</div>
-        <div>⏳ <strong>Preventa:</strong> Sellados y testers bajo pedido · Pago previo · Llega aprox. <strong>7–14 días</strong>.</div>
+        <div>⏳ <strong>Próximamente (Preventa):</strong> Sellados y testers bajo pedido · Pago previo · Llega aprox. <strong>7–14 días</strong>.</div>
       </div>
     </div>
   </section>
@@ -448,7 +467,7 @@
             <path d="M12 7v5l3 3"></path>
           </svg>
         </span>
-        <span>Preventa</span>
+        <span>Próximamente</span>
       </button>
 
       <button type="button" class="bottom-nav-item" id="nav-decants" onclick="irADecants()">
@@ -509,8 +528,8 @@
 
     const perfumes = [
       { id: 1, nombre: "JPG Le Male EDT", detalle: "125 ml • Dulce / Lavanda / Vainilla", precio: 2030, imagen: "LeMaleEdt.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 2, nombre: "JPG Le Male Le Parfum", detalle: "125 ml • Cardamomo / Iris / Vainilla", precio: 2165, imagen: "LeMaleLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml • Coco / Haba Tonka / Amaderado", precio: 2460, imagen: "LeBeauLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 2, nombre: "JPG Le Male Le Parfum", detalle: "125 ml • Cardamomo / Iris / Vainilla", precio: 0, agotado: true, imagen: "LeMaleLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 3, nombre: "JPG Le Beau Le Parfum", detalle: "125 ml • Coco / Haba Tonka / Amaderado", precio: 0, agotado: true, imagen: "LeBeauLeParfum.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 4, nombre: "JPG Le Male Elixir", detalle: "125 ml • Miel / Tabaco / Vainilla", precio: 2515, imagen: "LeMaleElixir.125Ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 11, nombre: "Versace Dylan Blue", detalle: "100 ml • Cítrico / Acuático / Amaderado", precio: 1570, imagen: "VersaceDylanBlue100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 12, nombre: "Versace Eros EDP", detalle: "100 ml • Menta / Manzana / Vainilla", precio: 1610, imagen: "VersaceErosEdp100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
@@ -527,11 +546,11 @@
       { id: 17, nombre: "Rasasi Hawas Thunder", detalle: "100 ml • Intenso / Especiado / Amaderado", precio: 955, imagen: "HawasThunder.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 18, nombre: "Rasasi Hawas Chrome", detalle: "100 ml • Metálico / Fresco / Cítrico", precio: 910, imagen: "HawasChrome.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 19, nombre: "Rasasi Hawas Pink", detalle: "100 ml • Dulce / Floral / Frutal", precio: 870, imagen: "HawasPink.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
-      { id: 20, nombre: "Rasasi Hawas Ice", detalle: "100 ml • Fresco / Frutal / Acuático", precio: 850, imagen: "HawasIce.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 20, nombre: "Rasasi Hawas Ice", detalle: "100 ml • Fresco / Frutal / Acuático", precio: 780, imagen: "HawasIce.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 21, nombre: "Rasasi Hawas For Him", detalle: "100 ml • Acuático / Dulce / Frutal", precio: 850, imagen: "HawasForMen.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 22, nombre: "Rasasi Hawas Malibu", detalle: "100 ml • Tropical / Fresco / Cítrico", precio: 850, imagen: "HawasMalibu.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 23, nombre: "Valentino Born in Roma Purple Melancholia", detalle: "100 ml • Dulce / Floral / Amaderado", precio: 2690, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 24, nombre: "Valentino Born in Roma Intense", detalle: "100 ml • Vainilla / Lavanda / Vetiver", precio: 0, imagen: "ValentinoIntense.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
+      { id: 24, nombre: "Valentino Born in Roma Intense", detalle: "100 ml • Vainilla / Lavanda / Vetiver", precio: 2940, imagen: "ValentinoIntense.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 25, nombre: "Valentino Born in Roma Coral Fantasy", detalle: "100 ml • Frutal / Dulce / Tabaco", precio: 2640, imagen: "ValentinoCoralFantasy.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 26, nombre: "Valentino Born in Roma EDT", detalle: "100 ml • Fresco / Mineral / Amaderado", precio: 2240, imagen: "ValentinoEdt.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
       { id: 27, nombre: "Armani Stronger With You Absolutely", detalle: "100 ml • Dulce / Vainilla / Amaderado", precio: 2070, imagen: "StrongerWithYouAbsolutely.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
@@ -545,7 +564,7 @@
       { id: 35, nombre: "Lattafa Yara Tous", detalle: "100 ml • Tropical / Mango / Coco", precio: 710, imagen: "YaraTous.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 36, nombre: "Lattafa Yara Elixir", detalle: "100 ml • Dulce / Intenso / Vainilla", precio: 820, imagen: "YaraElixir.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 42, nombre: "212 VIP Black", detalle: "100 ml • Aromático / Especiado / Vainilla", precio: 1745, imagen: "212VipBlack100ml.jpg", tipo: "perfumes", subcategoria: "disenador", etiqueta: "Diseñador" },
-      { id: 37, nombre: "Aether Extrait", detalle: "100 ml • Fresco / Verde / Almizclado", precio: 0, agotado: true, imagen: "AetherExtrait100ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
+      { id: 37, nombre: "Aether Extrait", detalle: "100 ml • Fresco / Verde / Almizclado", precio: 945, imagen: "AetherExtrait100ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 38, nombre: "Club de Nuit Milestone", detalle: "105 ml • Frutal / Marino / Almizclado", precio: 890, imagen: "ClubDeNuitMilestone105ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 39, nombre: "Club de Nuit Intense Man", detalle: "105 ml • Cítrico / Ahumado / Amaderado", precio: 860, imagen: "ClubDeNuitIntenseMan105ml.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 40, nombre: "Club de Nuit Iconic Blue", detalle: "105 ml • Cítrico / Aromático / Amaderado", precio: 955, imagen: "ClubDeNuitIconicBlue.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
@@ -553,27 +572,27 @@
       { id: 43, nombre: "Lattafa Khamrah", detalle: "100 ml • Canela / Dátil / Vainilla", precio: 770, imagen: "LattafaKhamrah.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
       { id: 44, nombre: "Afnan 9 PM", detalle: "150 ml • Manzana / Vainilla / Ámbar", precio: 955, imagen: "Afnan9PM.jpg", tipo: "perfumes", subcategoria: "arabe", etiqueta: "Árabe" },
 
-      // PREVENTA (7–14 días · Pago previo · Sellados y Testers)
-      { id: 101, nombre: "Valentino Coral Fantasy (Preventa)", detalle: "Sellado • 7–14 días • Pago previo • Frutal / Dulce", precio: 1890, imagen: "ValentinoCoralFantasy.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
-      { id: 102, nombre: "Valentino EDT (Preventa)", detalle: "Sellado • 7–14 días • Pago previo • Fresco / Amaderado", precio: 1890, imagen: "ValentinoEdt.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
-      { id: 103, nombre: "Valentino Purple Melancholia (Preventa)", detalle: "Tester • 7–14 días • Pago previo • Dulce / Floral", precio: 1950, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 104, nombre: "Valentino Intense 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Vainilla", precio: 2090, imagen: "ValentinoIntense.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 105, nombre: "JPG Paradise Garden 125 ml (Preventa)", detalle: "125 ml • Sellado • 7–14 días • Pago previo • Tropical", precio: 1990, imagen: "JpgParadiseGarden125mlSellado.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
-      { id: 106, nombre: "JPG Le Male Elixir Absolu 125 ml (Preventa)", detalle: "125 ml • Tester • 7–14 días • Pago previo • Dulce / Especiado", precio: 1490, imagen: "JpgLeMaleElixirAbsolu125mlTester.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 107, nombre: "MYSLF Le Parfum 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Amaderado / Vainilla", precio: 2390, imagen: "MyslfLeParfum100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
-      { id: 108, nombre: "Stronger With You Intensely (Preventa)", detalle: "Sellado • 7–14 días • Pago previo • Dulce / Caramelo", precio: 1690, imagen: "StrongerWithYouIntensly.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
-      { id: 109, nombre: "Stronger With You Parfum 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1450, imagen: "StrongerWithYouParfum.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 110, nombre: "Versace Eros Energy 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Cítrico / Fresco", precio: 1390, imagen: "VersaceErosEnergy100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
-      { id: 111, nombre: "Tom Ford Tobacco Vanille 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Especiado / Vainilla", precio: 6750, imagen: "TomFordTabacoVainille100mlSellado.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true },
-      { id: 112, nombre: "212 VIP Black 200 ml (Preventa)", detalle: "200 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1890, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 113, nombre: "212 VIP Black 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1150, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 114, nombre: "Le Labo Santal 33 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Amaderado", precio: 5790, imagen: "Santal33Tester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
-      { id: 115, nombre: "Versace Eros Flame 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1200, imagen: "VersaceErosFlame100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
-      { id: 116, nombre: "Xerjoff Erba Pura 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Frutal / Tropical", precio: 3190, imagen: "ErbaPuraTester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
-      { id: 117, nombre: "Parfums de Marly Althaïr 200 ml (Preventa)", detalle: "200 ml • Sellado • 7–14 días • Pago previo • Especiado / Vainilla / Amaderado", precio: 6750, imagen: "AlthairPDM200mlSellado.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true },
-      { id: 118, nombre: "Creed Millésime Impérial 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Cítrico / Marino / Amaderado", precio: 4450, imagen: "CreedMilesimeImperial100mlTester.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
-      { id: 119, nombre: "Xerjoff Naxos 100 ml (Preventa)", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Dulce / Vainilla", precio: 3250, imagen: "NaxosXerjoff100mlTester.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
-      { id: 120, nombre: "Tom Ford Lost Cherry EDP 100 ml (Preventa)", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Frutal / Dulce / Vainilla", precio: 7200, imagen: "TomFordLostCherryEdp100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true }
+      // PRÓXIMAMENTE / PREVENTA (7–14 días · Pago previo · Sellados y Testers)
+      { id: 101, nombre: "Valentino Coral Fantasy", detalle: "Sellado • 7–14 días • Pago previo • Frutal / Dulce", precio: 1890, imagen: "ValentinoCoralFantasy.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 102, nombre: "Valentino EDT", detalle: "Sellado • 7–14 días • Pago previo • Fresco / Amaderado", precio: 1890, imagen: "ValentinoEdt.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 103, nombre: "Valentino Purple Melancholia", detalle: "Tester • 7–14 días • Pago previo • Dulce / Floral", precio: 1950, imagen: "ValentinoPurpleMelancolia.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 104, nombre: "Valentino Intense 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Vainilla", precio: 2090, imagen: "ValentinoIntense.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 105, nombre: "JPG Paradise Garden 125 ml", detalle: "125 ml • Sellado • 7–14 días • Pago previo • Tropical", precio: 1990, imagen: "JpgParadiseGarden125mlSellado.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 106, nombre: "JPG Le Male Elixir Absolu 125 ml", detalle: "125 ml • Tester • 7–14 días • Pago previo • Dulce / Especiado", precio: 1490, imagen: "JpgLeMaleElixirAbsolu125mlTester.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 107, nombre: "MYSLF Le Parfum 100 ml", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Amaderado / Vainilla", precio: 2390, imagen: "MyslfLeParfum100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 108, nombre: "Stronger With You Intensely", detalle: "Sellado • 7–14 días • Pago previo • Dulce / Caramelo", precio: 1690, imagen: "StrongerWithYouIntensly.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 109, nombre: "Stronger With You Parfum 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1450, imagen: "StrongerWithYouParfum.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 110, nombre: "Versace Eros Energy 100 ml", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Cítrico / Fresco", precio: 1390, imagen: "VersaceErosEnergy100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Sellado", preventa: true },
+      { id: 111, nombre: "Tom Ford Tobacco Vanille 100 ml", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Especiado / Vainilla", precio: 6750, imagen: "TomFordTabacoVainille100mlSellado.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true },
+      { id: 112, nombre: "212 VIP Black 200 ml", detalle: "200 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1890, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 113, nombre: "212 VIP Black 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1150, imagen: "212VipBlack100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 114, nombre: "Le Labo Santal 33 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Amaderado", precio: 5790, imagen: "Santal33Tester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 115, nombre: "Versace Eros Flame 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Vainilla", precio: 1200, imagen: "VersaceErosFlame100ml.jpg", tipo: "preventa", subcategoria: "disenador", etiqueta: "Tester", preventa: true },
+      { id: 116, nombre: "Xerjoff Erba Pura 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Frutal / Tropical", precio: 3190, imagen: "ErbaPuraTester100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 117, nombre: "Parfums de Marly Althaïr 200 ml", detalle: "200 ml • Sellado • 7–14 días • Pago previo • Especiado / Vainilla / Amaderado", precio: 6750, imagen: "AlthairPDM200mlSellado.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true },
+      { id: 118, nombre: "Creed Millésime Impérial 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Cítrico / Marino / Amaderado", precio: 4450, imagen: "CreedMilesimeImperial100mlTester.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 119, nombre: "Xerjoff Naxos 100 ml", detalle: "100 ml • Tester • 7–14 días • Pago previo • Especiado / Dulce / Vainilla", precio: 3250, imagen: "NaxosXerjoff100mlTester.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Tester", preventa: true },
+      { id: 120, nombre: "Tom Ford Lost Cherry EDP 100 ml", detalle: "100 ml • Sellado • 7–14 días • Pago previo • Frutal / Dulce / Vainilla", precio: 7200, imagen: "TomFordLostCherryEdp100ml.jpg", tipo: "preventa", subcategoria: "nicho", etiqueta: "Sellado", preventa: true }
     ];
 
     const FICHA_PERFUMES = {
@@ -666,7 +685,7 @@
 
       const tituloCat = document.getElementById("titulo-catalogo");
       if (tituloCat) {
-        tituloCat.textContent = cat === "perfumes" ? "Perfumes" : (cat === "preventa" ? "Preventa (Sellados y Testers)" : "Catálogo");
+        tituloCat.textContent = cat === "perfumes" ? "Perfumes" : (cat === "preventa" ? "Próximamente • Preventa" : "Catálogo");
       }
 
       const barraSub = document.getElementById("subfiltros-perfumes");
@@ -786,7 +805,7 @@
       const paginaItems = lista.slice(inicio, inicio + PERFUMES_POR_PAGINA);
 
       paginaItems.forEach(function(p) {
-        const card = crearElemento("div", "perfume-card");
+        const card = crearElemento("div", "perfume-card" + (p.preventa ? " card-proximamente" : ""));
         const imgWrap = crearElemento("div", "perfume-img-wrap");
         const img = crearElemento("img", "perfume-img");
         img.src = p.imagen;
@@ -796,7 +815,11 @@
         imgWrap.onclick = function() { abrirFicha(p.id, "botella"); };
 
         const info = crearElemento("div", "perfume-info");
-        const tag = crearElemento("span", "perfume-tag", p.preventa ? (p.etiqueta + " • Preventa") : p.etiqueta);
+        const tag = crearElemento(
+          "span",
+          "perfume-tag" + (p.preventa ? " tag-proximamente" : ""),
+          p.preventa ? ("PRÓXIMAMENTE • " + p.etiqueta) : p.etiqueta
+        );
         const titulo = crearElemento("h3", "", p.nombre);
         titulo.onclick = function() { abrirFicha(p.id, "botella"); };
         const detalle = crearElemento("div", "detalle", p.detalle);
@@ -813,7 +836,11 @@
           info.appendChild(hint);
         }
 
-        const btn = crearElemento("button", "btn-agregar", p.agotado ? "Agotado" : (p.preventa ? "+ Apartar" : "+ Agregar"));
+        const btn = crearElemento(
+          "button",
+          "btn-agregar" + (p.preventa ? " btn-proximamente" : ""),
+          p.agotado ? "Agotado" : (p.preventa ? "+ Próximamente" : "+ Agregar")
+        );
         btn.disabled = Boolean(p.agotado);
         if (!p.agotado) {
           btn.onclick = function() { agregarAlCarrito(p.id); };
@@ -926,7 +953,7 @@
       const corazon = extra.corazon || "Acorde principal por confirmar";
       const fondo = extra.fondo || "Maderas, ámbar o almizcle";
       const uso = p.preventa
-        ? "Preventa bajo pedido con pago previo. Tiempo estimado de llegada: 7–14 días."
+        ? "Próximamente bajo pedido con pago previo. Tiempo estimado de llegada: 7–14 días."
         : (extra.uso || "Fragancia versátil para el día a día; ideal para probar en piel antes de elegir botella.");
 
       const accionAgregar = esDecant
@@ -935,7 +962,7 @@
 
       const btnAgregarHtml = esAgotado
         ? '<button type="button" class="btn-agregar" disabled>Agotado</button>'
-        : '<button type="button" class="btn-agregar" onclick="' + accionAgregar + ';cerrarFicha();">' + (p.preventa ? "+ Apartar en carrito" : "+ Agregar al carrito") + '</button>';
+        : '<button type="button" class="btn-agregar' + (p.preventa ? ' btn-proximamente' : '') + '" onclick="' + accionAgregar + ';cerrarFicha();">' + (p.preventa ? "+ Apartar Próximamente" : "+ Agregar al carrito") + '</button>';
 
       const nombreEsc = p.nombre.replace(/'/g, "\\'");
       const marcaEsc = marca.replace(/'/g, "\\'");
@@ -947,187 +974,4 @@
           '<div>' +
             '<div class="ficha-badges">' +
               '<span class="ficha-chip">' + marca + '</span>' +
-              '<span class="ficha-chip">' + p.etiqueta + '</span>' +
-              (p.preventa ? '<span class="ficha-chip">Preventa 7–14 días</span>' : '') +
-              '<span class="ficha-chip">' + genero + '</span>' +
-              '<span class="ficha-chip">' + (esDecant ? "Decant " + ml + " ml" : "Botella") + '</span>' +
-            '</div>' +
-            '<h3 style="font-size:1.15rem;margin-bottom:4px;">' + p.nombre + '</h3>' +
-            '<div style="font-size:0.8rem;color:var(--text-muted);">' + p.detalle + '</div>' +
-            '<div class="ficha-precio' + (esAgotado ? ' agotado-txt' : '') + '">' + formatearPrecio(precioMostrar, esAgotado) + '</div>' +
-            mayoreoHtml +
-            '<div class="ficha-acciones">' +
-              btnAgregarHtml +
-              '<button type="button" class="btn-wa-ficha" onclick="preguntarPerfumeWhatsApp(\'' + nombreEsc + '\',\'' + marcaEsc + '\')">Preguntar por WhatsApp</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ficha-bloque ficha-notas-box">' +
-          '<h4>Notas olfativas</h4>' +
-          '<div class="nota-fila"><strong>Salida:</strong><span>' + salida + '</span></div>' +
-          '<div class="nota-fila"><strong>Corazón:</strong><span>' + corazon + '</span></div>' +
-          '<div class="nota-fila"><strong>Fondo:</strong><span>' + fondo + '</span></div>' +
-        '</div>' +
-        '<div class="ficha-bloque">' +
-          '<h4>Cuándo usarlo</h4>' +
-          '<p style="font-size:0.86rem;line-height:1.5;color:var(--text-muted);">' + uso + '</p>' +
-        '</div>';
-
-      document.getElementById("modal-ficha").classList.add("abierto");
-    }
-
-    function cerrarFicha() {
-      document.getElementById("modal-ficha").classList.remove("abierto");
-    }
-
-    function cerrarModalFondo(e, modalId) {
-      if (e.target.id === modalId) {
-        if (modalId === "modal-carrito") cerrarCarritoModal();
-        else document.getElementById(modalId).classList.remove("abierto");
-      }
-    }
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") {
-        cerrarFicha();
-        cerrarCarritoModal();
-      }
-    });
-
-    function preguntarPerfumeWhatsApp(nombre, marca) {
-      const msg = "Hola ESSENZA, me interesa " + marca + " - " + nombre + ". ¿Me das info de disponibilidad y entrega?";
-      window.open("https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-    }
-
-    function agregarDecantAlCarrito(idPerfume, ml, precio) {
-      const perfume = perfumes.find(function(p) { return p.id === idPerfume; });
-      if (!perfume) return;
-      const claveCarrito = "decant-" + idPerfume + "-" + ml;
-      const existente = carrito.find(function(item) { return item.clave === claveCarrito; });
-      if (existente) existente.cantidad += 1;
-      else carrito.push({ clave: claveCarrito, id: perfume.id, esBotella: false, preventa: false, nombre: perfume.nombre + " (Decant " + ml + " ml)", precio: precio, cantidad: 1 });
-      actualizarCarrito();
-    }
-
-    function agregarAlCarrito(id) {
-      const perfume = perfumes.find(function(p) { return p.id === id; });
-      if (!perfume || perfume.agotado) return;
-      const claveCarrito = "botella-" + id;
-      const existente = carrito.find(function(item) { return item.clave === claveCarrito; });
-      if (existente) existente.cantidad += 1;
-      else carrito.push({ clave: claveCarrito, id: perfume.id, esBotella: !perfume.preventa, preventa: Boolean(perfume.preventa), nombre: perfume.nombre, precio: perfume.precio, cantidad: 1 });
-      actualizarCarrito();
-    }
-
-    function quitarDelCarrito(clave) {
-      const index = carrito.findIndex(function(item) { return item.clave === clave; });
-      if (index !== -1) {
-        if (carrito[index].cantidad > 1) carrito[index].cantidad -= 1;
-        else carrito.splice(index, 1);
-      }
-      actualizarCarrito();
-    }
-
-    function contarBotellasCarrito() {
-      return carrito.reduce(function(acc, item) {
-        return acc + (item.esBotella ? item.cantidad : 0);
-      }, 0);
-    }
-
-    function precioUnitarioActual(item, esMayoreo) {
-      if (!item.precio || item.precio <= 0) return 0;
-      if (item.esBotella && esMayoreo) {
-        return obtenerPrecioMayoreo(item.precio);
-      }
-      return item.precio;
-    }
-
-    function actualizarCarrito() {
-      const contenedorItems = document.getElementById("carrito-items");
-      const totalEl = document.getElementById("total");
-      const btnWhatsapp = document.getElementById("btn-whatsapp");
-      const badgeMenu = document.getElementById("badge-carrito-menu");
-      const bannerMayoreo = document.getElementById("mayoreo-banner");
-
-      const totalBotellas = contarBotellasCarrito();
-      const esMayoreo = totalBotellas >= 2;
-
-      if (esMayoreo) {
-        bannerMayoreo.className = "mayoreo-banner activo";
-        bannerMayoreo.textContent = "✓ Precio mayoreo activado";
-      } else if (totalBotellas === 1) {
-        bannerMayoreo.className = "mayoreo-banner";
-        bannerMayoreo.textContent = "Agrega 1 pieza más para obtener precio mayoreo";
-      } else {
-        bannerMayoreo.className = "mayoreo-banner";
-        bannerMayoreo.textContent = "Agrega 2 piezas o más para obtener precio mayoreo";
-      }
-
-      contenedorItems.innerHTML = "";
-      let total = 0;
-      let cantidadTotal = 0;
-
-      carrito.forEach(function(item) {
-        const unitario = precioUnitarioActual(item, esMayoreo);
-        const subtotal = unitario * item.cantidad;
-        total += subtotal;
-        cantidadTotal += item.cantidad;
-
-        const fila = crearElemento("div", "item-fila");
-        const etiquetaMay = (item.esBotella && esMayoreo && item.precio > 0) ? " [Mayoreo]" : "";
-        const precioLabel = item.precio > 0 ? " ($" + subtotal.toLocaleString("es-MX") + ")" : " (Consultar)";
-        const texto = crearElemento("span", "", item.cantidad + "x " + item.nombre + etiquetaMay + precioLabel);
-        const btnQuitar = crearElemento("button", "btn-quitar", "Quitar");
-        btnQuitar.onclick = function() { quitarDelCarrito(item.clave); };
-
-        fila.appendChild(texto);
-        fila.appendChild(btnQuitar);
-        contenedorItems.appendChild(fila);
-      });
-
-      if (carrito.length === 0) {
-        const vacio = crearElemento("p", "", "Tu carrito está vacío.");
-        vacio.style.color = "#A1A1AA";
-        vacio.style.padding = "8px 0";
-        contenedorItems.appendChild(vacio);
-      }
-
-      totalEl.textContent = total.toLocaleString("es-MX");
-      badgeMenu.textContent = String(cantidadTotal);
-      btnWhatsapp.disabled = carrito.length === 0;
-    }
-
-    function enviarWhatsApp() {
-      if (carrito.length === 0) return;
-      const totalBotellas = contarBotellasCarrito();
-      const esMayoreo = totalBotellas >= 2;
-      const tienePreventa = carrito.some(function(item) { return item.preventa; });
-      let mensaje = "Hola ESSENZA, me gustaría hacer el siguiente pedido:\n\n";
-      let total = 0;
-
-      carrito.forEach(function(item) {
-        const unitario = precioUnitarioActual(item, esMayoreo);
-        const subtotal = unitario * item.cantidad;
-        total += subtotal;
-        const tagMay = (item.esBotella && esMayoreo && item.precio > 0) ? " (Mayoreo)" : "";
-        const lineaPrecio = item.precio > 0 ? " - $" + subtotal.toLocaleString("es-MX") + " MXN" : " - Consultar precio";
-        mensaje += "• " + item.cantidad + "x " + item.nombre + tagMay + lineaPrecio + "\n";
-      });
-
-      if (esMayoreo) {
-        mensaje += "\n*Tarifa aplicada: Precio Mayoreo (2+ piezas)*";
-      }
-      if (tienePreventa) {
-        mensaje += "\n*Nota: Incluye preventa bajo pedido (7–14 días, pago previo)*";
-      }
-      mensaje += "\n*Total estimado: $" + total.toLocaleString("es-MX") + " MXN*\n";
-      mensaje += "¿Me confirmas disponibilidad y método de entrega?";
-      window.open("https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje), "_blank");
-    }
-
-    aplicarFiltros();
-    renderDecants();
-    actualizarCarrito();
-  </script>
-</body>
-</html>
+              '<span class="ficha-chip
